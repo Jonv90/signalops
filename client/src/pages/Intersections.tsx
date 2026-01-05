@@ -24,6 +24,8 @@ export default function Intersections() {
   
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [newCustomId, setNewCustomId] = useState("");
 
   const handleStatusChange = async (id: number, newStatus: HealthStatus) => {
     try {
@@ -37,6 +39,23 @@ export default function Intersections() {
         variant: "destructive",
         title: "Update Failed",
         description: "Could not update intersection status",
+      });
+    }
+  };
+
+  const handleIdUpdate = async (id: number) => {
+    try {
+      await updateIntersection.mutateAsync({ id, customId: newCustomId });
+      setEditingId(null);
+      toast({
+        title: "ID Updated",
+        description: "Intersection ID has been updated",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Update Failed",
+        description: "Could not update intersection ID",
       });
     }
   };
@@ -120,7 +139,55 @@ export default function Intersections() {
                 <h3 className="text-lg font-bold text-foreground mb-1 line-clamp-1" title={intersection.locationName}>
                   {intersection.locationName}
                 </h3>
-                <p className="text-xs text-muted-foreground font-mono">ID: {intersection.id.toString().padStart(3, '0')}</p>
+                <div className="flex items-center gap-2 mb-1">
+                  {editingId === intersection.id ? (
+                    <div className="flex items-center gap-1 w-full">
+                      <Input
+                        size={1}
+                        className="h-7 py-1 px-2 text-xs font-mono"
+                        value={newCustomId}
+                        onChange={(e) => setNewCustomId(e.target.value)}
+                        placeholder="New ID"
+                        autoFocus
+                      />
+                      <Button 
+                        size="sm" 
+                        className="h-7 px-2 text-[10px]" 
+                        onClick={() => handleIdUpdate(intersection.id)}
+                        disabled={updateIntersection.isPending}
+                      >
+                        Save
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className="h-7 px-2 text-[10px]" 
+                        onClick={() => setEditingId(null)}
+                      >
+                        Cancel
+                      </Button>
+                    </div>
+                  ) : (
+                    <div 
+                      className="group/id flex items-center gap-2 cursor-pointer"
+                      onClick={() => {
+                        setEditingId(intersection.id);
+                        setNewCustomId(intersection.customId || "");
+                      }}
+                    >
+                      <p className="text-xs text-muted-foreground font-mono">
+                        ID: {intersection.customId || "None"}
+                      </p>
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-4 w-4 opacity-0 group-hover/id:opacity-100 transition-opacity"
+                      >
+                        <Search className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  )}
+                </div>
                 
                 <div className="mt-4 pt-4 border-t border-border flex justify-between items-center text-sm">
                   <span className="text-muted-foreground">Asset Health</span>
