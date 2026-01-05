@@ -1,38 +1,107 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { db } from "./db";
+import {
+  intersections,
+  fieldLogs,
+  type Intersection,
+  type InsertIntersection,
+  type FieldLog,
+  type InsertFieldLog,
+} from "@shared/schema";
+import { eq, desc, sql, gte } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  // Intersections
+  getIntersections(): Promise<Intersection[]>;
+  getIntersection(id: number): Promise<Intersection | undefined>;
+  updateIntersection(id: number, updates: Partial<Intersection>): Promise<Intersection>;
+  createIntersection(intersection: InsertIntersection): Promise<Intersection>; // For seeding
+
+  // Logs
+  getLogs(intersectionId?: number): Promise<(FieldLog & { intersection?: Intersection })[]>;
+  createLog(log: InsertFieldLog): Promise<FieldLog>;
+  
+  // Trends
+  getIntersectionWithMostLogs(days: number): Promise<{ intersectionName: string; logCount: number; intersectionId: number } | null>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
+export class DatabaseStorage implements IStorage {
+  async getIntersections(): Promise<Intersection[]> {
+    return await db.select().from(intersections).orderBy(intersections.locationName);
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getIntersection(id: number): Promise<Intersection | undefined> {
+    const [intersection] = await db.select().from(intersections).where(eq(intersections.id, id));
+    return intersection;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async updateIntersection(id: number, updates: Partial<Intersection>): Promise<Intersection> {
+    const [updated] = await db
+      .update(intersections)
+      .set(updates)
+      .where(eq(intersections.id, id))
+      .returning();
+    return updated;
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async createIntersection(intersection: InsertIntersection): Promise<Intersection> {
+    const [created] = await db.insert(intersections).values(intersection).returning();
+    return created;
+  }
+
+  async getLogs(intersectionId?: number): Promise<(FieldLog & { intersection?: Intersection })[]> {
+    const query = db.select({
+        id: fieldLogs.id,
+        intersectionId: fieldLogs.intersectionId,
+        date: fieldLogs.date,
+        errorCode: fieldLogs.errorCode,
+        fixAction: fieldLogs.fixAction,
+        intersection: intersections
+      })
+      .from(fieldLogs)
+      .leftJoin(intersections, eq(fieldLogs.intersectionId, intersections.id))
+      .orderBy(desc(fieldLogs.date));
+
+    if (intersectionId) {
+      query.where(eq(fieldLogs.intersectionId, intersectionId));
+    }
+
+    const results = await query;
+    return results.map(row => ({
+      ...row,
+      intersection: row.intersection || undefined
+    }));
+  }
+
+  async createLog(log: InsertFieldLog): Promise<FieldLog> {
+    const [created] = await db.insert(fieldLogs).values(log).returning();
+    return created;
+  }
+
+  async getIntersectionWithMostLogs(days: number): Promise<{ intersectionName: string; logCount: number; intersectionId: number } | null> {
+    const cutoffDate = new Date();
+    cutoffDate.setDate(cutoffDate.getDate() - days);
+
+    const result = await db
+      .select({
+        intersectionId: fieldLogs.intersectionId,
+        intersectionName: intersections.locationName,
+        count: sql<number>`count(*)`
+      })
+      .from(fieldLogs)
+      .leftJoin(intersections, eq(fieldLogs.intersectionId, intersections.id))
+      .where(gte(fieldLogs.date, cutoffDate))
+      .groupBy(fieldLogs.intersectionId, intersections.locationName)
+      .orderBy(desc(sql`count(*)`))
+      .limit(1);
+
+    if (result.length === 0) return null;
+
+    return {
+      intersectionName: result[0].intersectionName || "Unknown",
+      logCount: Number(result[0].count),
+      intersectionId: result[0].intersectionId
+    };
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

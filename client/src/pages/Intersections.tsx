@@ -1,0 +1,164 @@
+import { useState } from "react";
+import { useIntersections, useUpdateIntersection } from "@/hooks/use-intersections";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Search, SlidersHorizontal, MapPin } from "lucide-react";
+import { StatusBadge } from "@/components/StatusBadge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/hooks/use-toast";
+
+type HealthStatus = "Green" | "Yellow" | "Red";
+
+export default function Intersections() {
+  const { data: intersections, isLoading } = useIntersections();
+  const updateIntersection = useUpdateIntersection();
+  const { toast } = useToast();
+  
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+
+  const handleStatusChange = async (id: number, newStatus: HealthStatus) => {
+    try {
+      await updateIntersection.mutateAsync({ id, assetHealth: newStatus });
+      toast({
+        title: "Status Updated",
+        description: `Intersection status changed to ${newStatus}`,
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Update Failed",
+        description: "Could not update intersection status",
+      });
+    }
+  };
+
+  const filteredIntersections = intersections?.filter(item => {
+    const matchesSearch = item.locationName.toLowerCase().includes(search.toLowerCase());
+    const matchesFilter = statusFilter === "all" || item.assetHealth === statusFilter;
+    return matchesSearch && matchesFilter;
+  });
+
+  if (isLoading) return <IntersectionsSkeleton />;
+
+  return (
+    <div className="space-y-8 animate-in fade-in duration-500">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-display font-bold text-foreground">Intersections</h1>
+          <p className="text-muted-foreground mt-1">Manage asset health for all 63 locations</p>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <div className="flex flex-col sm:flex-row gap-4 bg-card p-4 rounded-xl border border-border shadow-sm">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input 
+            placeholder="Search locations..." 
+            className="pl-9 bg-background"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+        <div className="w-full sm:w-48">
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <SelectTrigger className="bg-background">
+              <SlidersHorizontal className="mr-2 h-4 w-4" />
+              <SelectValue placeholder="Filter by status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Statuses</SelectItem>
+              <SelectItem value="Green">Green Only</SelectItem>
+              <SelectItem value="Yellow">Yellow Only</SelectItem>
+              <SelectItem value="Red">Red Only</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {/* Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredIntersections?.length === 0 ? (
+          <div className="col-span-full py-12 text-center text-muted-foreground">
+            No intersections found matching your criteria.
+          </div>
+        ) : (
+          filteredIntersections?.map((intersection) => (
+            <Card key={intersection.id} className="group hover:shadow-lg transition-all duration-300 border-border/60">
+              <CardContent className="p-6">
+                <div className="flex justify-between items-start mb-4">
+                  <div className="p-2 bg-primary/10 rounded-lg text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                    <MapPin className="h-6 w-6" />
+                  </div>
+                  <div className="flex gap-2">
+                    {/* Status Changer Dropdown (Hidden until hover for cleaner UI, or always visible) */}
+                    <Select 
+                      defaultValue={intersection.assetHealth} 
+                      onValueChange={(val) => handleStatusChange(intersection.id, val as HealthStatus)}
+                    >
+                      <SelectTrigger className="w-[100px] h-8 text-xs font-medium border-none shadow-none bg-transparent hover:bg-muted focus:ring-0 px-0 justify-end gap-1">
+                         <StatusBadge status={intersection.assetHealth as HealthStatus} />
+                      </SelectTrigger>
+                      <SelectContent align="end">
+                        <SelectItem value="Green">Green</SelectItem>
+                        <SelectItem value="Yellow">Yellow</SelectItem>
+                        <SelectItem value="Red">Red</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                
+                <h3 className="text-lg font-bold text-foreground mb-1 line-clamp-1" title={intersection.locationName}>
+                  {intersection.locationName}
+                </h3>
+                <p className="text-xs text-muted-foreground font-mono">ID: {intersection.id.toString().padStart(3, '0')}</p>
+                
+                <div className="mt-4 pt-4 border-t border-border flex justify-between items-center text-sm">
+                  <span className="text-muted-foreground">Asset Health</span>
+                  <div className="w-24 h-1.5 rounded-full bg-muted overflow-hidden">
+                    <div 
+                      className={`h-full rounded-full ${
+                        intersection.assetHealth === 'Green' ? 'bg-emerald-500 w-full' :
+                        intersection.assetHealth === 'Yellow' ? 'bg-amber-500 w-2/3' : 
+                        'bg-rose-500 w-1/3'
+                      }`} 
+                    />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
+function IntersectionsSkeleton() {
+  return (
+    <div className="space-y-8">
+      <div className="space-y-2">
+        <Skeleton className="h-8 w-48" />
+        <Skeleton className="h-4 w-64" />
+      </div>
+      <div className="flex gap-4">
+        <Skeleton className="h-10 flex-1" />
+        <Skeleton className="h-10 w-48" />
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[1, 2, 3, 4, 5, 6].map(i => (
+          <Skeleton key={i} className="h-48 rounded-xl" />
+        ))}
+      </div>
+    </div>
+  );
+}

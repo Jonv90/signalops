@@ -3,14 +3,18 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Sidebar } from "@/components/Sidebar";
+import Dashboard from "@/pages/Dashboard";
+import Intersections from "@/pages/Intersections";
+import Logs from "@/pages/Logs";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={Dashboard} />
+      <Route path="/intersections" component={Intersections} />
+      <Route path="/logs" component={Logs} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -20,8 +24,15 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Router />
+        <div className="flex h-screen w-full bg-background overflow-hidden font-body">
+          <Sidebar />
+          <main className="flex-1 overflow-y-auto">
+            <div className="container mx-auto max-w-7xl p-8 pb-20">
+              <Router />
+            </div>
+          </main>
+          <Toaster />
+        </div>
       </TooltipProvider>
     </QueryClientProvider>
   );
