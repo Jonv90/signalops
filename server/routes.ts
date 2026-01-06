@@ -60,6 +60,12 @@ export async function registerRoutes(
     }
   });
 
+  app.delete(api.logs.delete.path, async (req, res) => {
+    const id = Number(req.params.id);
+    await storage.deleteLog(id);
+    res.status(204).end();
+  });
+
   // --- AI Assistant ---
   app.post(api.ai.diagnose.path, async (req, res) => {
     try {

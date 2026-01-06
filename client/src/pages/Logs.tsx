@@ -1,14 +1,34 @@
-import { useLogs } from "@/hooks/use-logs";
+import { useLogs, useDeleteLog } from "@/hooks/use-logs";
 import { CreateLogDialog } from "@/components/CreateLogDialog";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Plus, Calendar, Wrench, AlertCircle } from "lucide-react";
+import { Plus, Calendar, Wrench, AlertCircle, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Logs() {
   const { data: logs, isLoading } = useLogs();
+  const deleteLog = useDeleteLog();
+  const { toast } = useToast();
+
+  const handleDelete = async (id: number) => {
+    if (!confirm("Are you sure you want to delete this log?")) return;
+    try {
+      await deleteLog.mutateAsync(id);
+      toast({
+        title: "Log Deleted",
+        description: "Field log has been removed.",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Failed to delete log",
+      });
+    }
+  };
 
   if (isLoading) return <LogsSkeleton />;
 
@@ -64,6 +84,18 @@ export default function Logs() {
                         Error: {log.errorCode}
                       </div>
                     </div>
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      className="text-muted-foreground hover:text-destructive transition-colors"
+                      onClick={() => handleDelete(log.id)}
+                      disabled={deleteLog.isPending}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
                   </div>
 
                   <div className="flex-1 bg-muted/50 rounded-lg p-4 text-sm border border-border/50">

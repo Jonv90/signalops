@@ -45,6 +45,22 @@ export function useCreateLog() {
   });
 }
 
+export function useDeleteLog() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: number) => {
+      const res = await fetch(api.logs.delete.path.replace(":id", id.toString()), {
+        method: api.logs.delete.method,
+      });
+      if (!res.ok) throw new Error("Failed to delete log");
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.logs.list.path] });
+      queryClient.invalidateQueries({ queryKey: [api.trends.mostLogs.path] });
+    },
+  });
+}
+
 export function useDiagnoseError() {
   return useMutation({
     mutationFn: async (data: { errorCode: string; context?: string }) => {

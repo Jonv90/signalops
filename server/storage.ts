@@ -19,6 +19,7 @@ export interface IStorage {
   // Logs
   getLogs(intersectionId?: number): Promise<(FieldLog & { intersection?: Intersection })[]>;
   createLog(log: InsertFieldLog): Promise<FieldLog>;
+  deleteLog(id: number): Promise<void>;
   
   // Trends
   getIntersectionWithMostLogs(days: number): Promise<{ intersectionName: string; logCount: number; intersectionId: number } | null>;
@@ -75,6 +76,10 @@ export class DatabaseStorage implements IStorage {
   async createLog(log: InsertFieldLog): Promise<FieldLog> {
     const [created] = await db.insert(fieldLogs).values(log).returning();
     return created;
+  }
+
+  async deleteLog(id: number): Promise<void> {
+    await db.delete(fieldLogs).where(eq(fieldLogs.id, id));
   }
 
   async getIntersectionWithMostLogs(days: number): Promise<{ intersectionName: string; logCount: number; intersectionId: number } | null> {
