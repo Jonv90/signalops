@@ -1,0 +1,677 @@
+Unexpected error happened 😕
+
+0fbd26d30d764c17b0223232b9ce409f
+
+
+We're already looking into it! Feel free to reach out to our support team, make sure to copy error ID
+
+Invalid response from Replit driver
+UPDATE users
+SET role = 'admin'
+WHERE
+  email = 'jvance613@gmail.com';
+
+DELETE FROM intersections;
+
+INSERT INTO
+  intersections (
+    id,
+    custom_id,
+    location_name,
+    asset_health,
+    controller_type,
+    controller_serial,
+    mmu_type,
+    mmu_serial
+  )
+VALUES
+  (
+    190,
+    '27/28',
+    '19th St. & Hell On Wheels/Old Ironsides',
+    'Green',
+    'Siemens M60',
+    '152870',
+    'MMU2-16LEip',
+    'E2685135'
+  ),
+  (
+    191,
+    '19',
+    '62nd St. & 58th St. & Santa Fe Ave.',
+    'Green',
+    'Siemens M60',
+    '163752',
+    'MMU2-16LEip',
+    '131102322'
+  ),
+  (
+    192,
+    '37/38',
+    '72ND & Hell on Wheels/Old Ironsides',
+    'Green',
+    'Siemens M60',
+    '152868',
+    'MMU2-16LEip',
+    '160705506'
+  ),
+  (
+    193,
+    '53',
+    '72nd St. & Warehouse Ave.',
+    'Green',
+    'Siemens M60',
+    '155900',
+    'MMU2-16LEip',
+    '170304912'
+  ),
+  (
+    194,
+    '49',
+    '761st Tank Battalion Ave. & 24th St.',
+    'Green',
+    'Siemens M60',
+    '156773',
+    'SSM-12LE',
+    '80900499'
+  ),
+  (
+    195,
+    '10',
+    '761st Tank Battalion Ave. & 31st St.',
+    'Green',
+    'Siemens M60',
+    '156769',
+    'SSM-12L',
+    '411-281'
+  ),
+  (
+    196,
+    '31',
+    '761st Tank Battalion Ave. & 37th St.',
+    'Green',
+    'Siemens M60',
+    '155931',
+    'MMU2-16LEip',
+    '171100499'
+  ),
+  (
+    197,
+    '54',
+    '761st Tank Battalion Ave. & 52nd St.',
+    'Green',
+    'Siemens M50',
+    '149905',
+    'MMU2-16LEip',
+    '160210937'
+  ),
+  (
+    198,
+    '33',
+    '761st Tank Battalion Ave. & 58th St.',
+    'Green',
+    'Siemens M52',
+    '92130',
+    'SSM-12L',
+    '703-313'
+  ),
+  (
+    199,
+    '12',
+    '761st Tank Battalion Ave. & 62nd St.',
+    'Green',
+    'Siemens M60',
+    '155518',
+    'MMU2-16LEip',
+    '170304908'
+  ),
+  (
+    200,
+    '30',
+    '761st Tank Battalion Ave. & 72nd St.',
+    'Green',
+    'Siemens M50',
+    '123794',
+    'SSM-12LE',
+    '60301880'
+  ),
+  (
+    201,
+    '62',
+    'Clarke Rd. & Headquarters Ave./Mohawk Drive',
+    'Green',
+    'Siemens M52',
+    '97355',
+    'SSM-12LE',
+    '80608168'
+  ),
+  (
+    202,
+    '65/66',
+    'Clear Creek & Old Ironside/Hell on Wheels',
+    'Green',
+    'Siemens M60',
+    '170630',
+    'MMU2-16LEip',
+    'E2103907'
+  ),
+  (
+    203,
+    '32',
+    'Clear Creek Rd. & Commerce (PX)',
+    'Green',
+    'Siemens M50',
+    '123785',
+    NULL,
+    NULL
+  ),
+  (
+    204,
+    '39',
+    'Clear Creek Rd. & Dakota Dr.',
+    'Green',
+    'Siemens M50',
+    '123795',
+    NULL,
+    NULL
+  ),
+  (
+    205,
+    '40',
+    'Clear Creek Rd. & Legends Way',
+    'Green',
+    'Siemens M50',
+    '123778',
+    NULL,
+    NULL
+  ),
+  (
+    206,
+    '58',
+    'Clear Creek Rd. & Turkey Run Rd.',
+    'Green',
+    'Siemens M52',
+    '103521',
+    NULL,
+    NULL
+  ),
+  (
+    207,
+    '61',
+    'Clements Dr. & Clark Rd.',
+    'Green',
+    'Siemens M52',
+    '95473',
+    'SSM-12LE',
+    '90800742'
+  ),
+  (
+    208,
+    '64',
+    'East Range Rd. & Tedesco Way',
+    'Green',
+    'Siemens M60',
+    '170516',
+    'MMU2-16LEip',
+    'E2067263'
+  ),
+  (
+    209,
+    '67',
+    'Gray Eagle & Mohawk Drive',
+    'Green',
+    'Siemens M50',
+    '146101',
+    'MMU2-16LEip',
+    '140901010'
+  ),
+  (
+    210,
+    '23',
+    'Legends Way & 21st ST & Central Dr.',
+    'Green',
+    'Siemens M52',
+    '111400',
+    'MMU2-16LEip',
+    '244705525100024'
+  ),
+  (
+    211,
+    '24',
+    'Legends Way & 24th St.',
+    'Green',
+    'Siemens M60',
+    '156772',
+    'MMU2-16LEip',
+    '171100498'
+  ),
+  (
+    212,
+    '29',
+    'Legends Way & 27th St.',
+    'Green',
+    'Siemens M50',
+    '148066',
+    'MMU2-16LEip',
+    '151009692'
+  ),
+  (
+    213,
+    '9',
+    'Legends Way & 31st St.',
+    'Green',
+    'Siemens M60',
+    '154795',
+    'MMU2-16LEip',
+    '171100495'
+  ),
+  (
+    214,
+    '8',
+    'Legends Way & 37th St.',
+    'Green',
+    'Siemens M60',
+    '158393',
+    'MMU2-16LEip',
+    '171100500'
+  ),
+  (
+    215,
+    '35',
+    'Legends Way & 50th St.',
+    'Green',
+    'Siemens M60',
+    '155529',
+    'MMU2-16LEip',
+    '161003162'
+  ),
+  (
+    216,
+    '34',
+    'Legends Way & 58th St.',
+    'Green',
+    'Siemens M60',
+    '152869',
+    'MMU2-16LEip',
+    '160509424'
+  ),
+  (
+    217,
+    '13',
+    'Legends Way & 62nd St.',
+    'Green',
+    'Siemens M60',
+    '155787',
+    'MMU2-16LEip',
+    '170304909'
+  ),
+  (
+    218,
+    '11',
+    'Legends Way & 72nd St.',
+    'Green',
+    'Siemens M60',
+    '154799',
+    'MMU2-16LEip',
+    '161001845'
+  ),
+  (
+    219,
+    '36',
+    'Legends Way & Pleiku Dr.',
+    'Green',
+    'Siemens M60',
+    '168237',
+    'MMU2-16LEipMMU2-16LEip',
+    'E1964830'
+  ),
+  (
+    220,
+    '5',
+    'Legends Way & T. J. Mills Blvd.',
+    'Green',
+    'Siemens M60',
+    '153081',
+    'MMU2-16LEip',
+    '160311305'
+  ),
+  (
+    221,
+    '60',
+    'Martin Dr. & Murphy',
+    'Green',
+    'Siemens M50',
+    '146043',
+    'MMU2-16LEip',
+    '150704948'
+  ),
+  (
+    222,
+    '48',
+    'Martin Dr. & Warrior Way',
+    'Green',
+    'Siemens M50',
+    '123790',
+    'MMU-16E',
+    '101003443'
+  ),
+  (
+    223,
+    '47',
+    'Rifles Ln. & Veterans',
+    'Green',
+    'Siemens M52',
+    '110752',
+    'MMU2-16LEip',
+    '170700603'
+  ),
+  (
+    224,
+    '20',
+    'Santa Fe & Bluffs Ave.',
+    'Green',
+    'Siemens M50',
+    '140391',
+    'MMU2-16LEip',
+    '140205077'
+  ),
+  (
+    225,
+    '14',
+    'Santa Fe & Wratten',
+    'Green',
+    'Siemens M50',
+    '123793',
+    'MMU-16E',
+    '101003439'
+  ),
+  (
+    226,
+    '44',
+    'Santa Fe Ave. & 79th St.',
+    'Green',
+    'Siemens M60',
+    '159721',
+    'MMU2-16LEip',
+    '180101592'
+  ),
+  (
+    227,
+    '17',
+    'Support Ave. & 58th St.',
+    'Green',
+    'Siemens M52',
+    '88738',
+    'SSM-12L',
+    '703-309'
+  ),
+  (
+    228,
+    '25',
+    'Support Ave. & 62nd St.',
+    'Green',
+    'Siemens M60',
+    '158479',
+    'MMU2-16LEip',
+    '244705525100080'
+  ),
+  (
+    229,
+    '26',
+    'Support Ave. & 72nd St.',
+    'Green',
+    'Siemens M52',
+    '103474',
+    'LCD-12P',
+    '608-012'
+  ),
+  (
+    230,
+    '4',
+    'T. J. Mills Blvd. & 761st Tank Battalion Ave.',
+    'Green',
+    'Siemens M60',
+    '155934',
+    'MMU2-16LEip',
+    '170304911'
+  ),
+  (
+    231,
+    '45/46',
+    'T. J. Mills Blvd. & Old Ironsides/Hell On Wheels',
+    'Green',
+    'Siemens M50',
+    '123781',
+    'MMU-16E',
+    '101003451'
+  ),
+  (
+    232,
+    '56',
+    'T. J. Mills Blvd. & Phantom Warrior',
+    'Green',
+    'Siemens M60',
+    '181122',
+    'MMU2-16LEip',
+    '2865374'
+  ),
+  (
+    233,
+    '3',
+    'Tank Destroyer & 24th St.',
+    'Green',
+    'Siemens M50',
+    '123775',
+    'MMU-16LE',
+    '101003453'
+  ),
+  (
+    234,
+    '1',
+    'Tank Destroyer & 27th St.',
+    'Green',
+    'Siemens M50',
+    '123780',
+    'MMU-16LE',
+    '110310637'
+  ),
+  (
+    235,
+    '6',
+    'Tank Destroyer & 31st St.',
+    'Green',
+    'Siemens M60',
+    '161970',
+    'MMU2-16LEip',
+    '180409560'
+  ),
+  (
+    236,
+    '2',
+    'Tank Destroyer & 37th St.',
+    'Green',
+    'Siemens M52',
+    '95472',
+    'MMU2-16LEip',
+    '17111533'
+  ),
+  (
+    237,
+    '18',
+    'Tank Destroyer & 58th St.',
+    'Green',
+    'Siemens M50',
+    '123797',
+    'MMU-16LE',
+    '061000398'
+  ),
+  (
+    238,
+    '22',
+    'Tank Destroyer & 62nd St.',
+    'Green',
+    'Siemens M50',
+    '123786',
+    'MMU-16LE',
+    '101003452'
+  ),
+  (
+    239,
+    '15',
+    'Tank Destroyer & 72nd St.',
+    'Green',
+    'Siemens M50',
+    '123791',
+    NULL,
+    NULL
+  ),
+  (
+    240,
+    '42',
+    'Tank Destroyer & 79th St.',
+    'Green',
+    'Siemens M50',
+    '149902',
+    'MMU2-16LEip',
+    '160210934'
+  ),
+  (
+    241,
+    '7',
+    'Tank Destroyer & Casa Blanca',
+    'Green',
+    'Siemens M50',
+    '123782',
+    'MMU-16LE',
+    '101003442'
+  ),
+  (
+    242,
+    '57',
+    'Tank Destroyer & Clarke Road',
+    'Green',
+    'Siemens M60',
+    '175505',
+    NULL,
+    NULL
+  ),
+  (
+    243,
+    '41',
+    'Tank Destroyer & Clear Creek Dr.',
+    'Green',
+    'Siemens M60',
+    '158474',
+    NULL,
+    NULL
+  ),
+  (
+    244,
+    '16',
+    'Tank Destroyer & Hood Stadium Rd./Commanche',
+    'Green',
+    'Siemens M52',
+    '97591',
+    NULL,
+    NULL
+  ),
+  (
+    245,
+    '55',
+    'Tank Destroyer & Muskogee St.',
+    'Green',
+    'Siemens M52',
+    '97591',
+    NULL,
+    NULL
+  ),
+  (
+    246,
+    '59',
+    'Tank Destroyer & New Railhead',
+    'Red',
+    'Siemens M52',
+    '97587',
+    NULL,
+    NULL
+  ),
+  (
+    247,
+    '21',
+    'Tank Destroyer & T. J. Mills',
+    'Green',
+    'Siemens M60',
+    '155932',
+    'MMU-16LE',
+    '101003436'
+  ),
+  (
+    248,
+    '43',
+    'Tank Destroyer & Wratten Dr.',
+    'Green',
+    'Siemens M52',
+    '85271',
+    'MMU-16LE',
+    '110309529'
+  ),
+  (
+    249,
+    '52',
+    'Warrior Way & 10th St.',
+    'Green',
+    'Siemens M60',
+    '155528',
+    'MMU-16LE',
+    '101001499'
+  ),
+  (
+    250,
+    '50',
+    'Warrior Way & Fort Hood Bank Exit',
+    'Green',
+    'Siemens M50',
+    '123789',
+    'MMU-16LE',
+    '101003437'
+  ),
+  (
+    251,
+    '51',
+    'Warrior Way & Fort Hood II Commissary Exit',
+    'Green',
+    'Siemens M52',
+    '111399',
+    'MMU-16LE',
+    '110310631'
+  ),
+  (
+    252,
+    '63',
+    'West Range Rd. & Spearhead Rd.',
+    'Green',
+    'Siemens M60',
+    '163724',
+    'MMU2-16LEip',
+    'E1681462'
+  );
+
+SELECT
+  setval(
+    'intersections_id_seq',
+    (
+      SELECT
+        MAX(id)
+      FROM
+        intersections
+    )
+  );
+{
+  "sql": "UPDATE users SET role = 'admin' WHERE email = 'jvance613@gmail.com';\n\nDELETE FROM intersections;\n\nINSERT INTO intersections (id, custom_id, location_name, asset_health, controller_type, controller_serial, mmu_type, mmu_serial) VALUES\n(190, '27/28', '19th St. & Hell On Wheels/Old Ironsides', 'Green', 'Siemens M60', '152870', 'MMU2-16LEip', 'E2685135'),\n(191, '19', '62nd St. & 58th St. & Santa Fe Ave.', 'Green', 'Siemens M60', '163752', 'MMU2-16LEip', '131102322'),\n(192, '37/38', '72ND & Hell on Wheels/Old Ironsides', 'Green', 'Siemens M60', '152868', 'MMU2-16LEip', '160705506'),\n(193, '53', '72nd St. & Warehouse Ave.', 'Green', 'Siemens M60', '155900', 'MMU2-16LEip', '170304912'),\n(194, '49', '761st Tank Battalion Ave. & 24th St.', 'Green', 'Siemens M60', '156773', 'SSM-12LE', '80900499'),\n(195, '10', '761st Tank Battalion Ave. & 31st St.', 'Green', 'Siemens M60', '156769', 'SSM-12L', '411-281'),\n(196, '31', '761st Tank Battalion Ave. & 37th St.', 'Green', 'Siemens M60', '155931', 'MMU2-16LEip', '171100499'),\n(197, '54', '761st Tank Battalion Ave. & 52nd St.', 'Green', 'Siemens M50', '149905', 'MMU2-16LEip', '160210937'),\n(198, '33', '761st Tank Battalion Ave. & 58th St.', 'Green', 'Siemens M52', '92130', 'SSM-12L', '703-313'),\n(199, '12', '761st Tank Battalion Ave. & 62nd St.', 'Green', 'Siemens M60', '155518', 'MMU2-16LEip', '170304908'),\n(200, '30', '761st Tank Battalion Ave. & 72nd St.', 'Green', 'Siemens M50', '123794', 'SSM-12LE', '60301880'),\n(201, '62', 'Clarke Rd. & Headquarters Ave./Mohawk Drive', 'Green', 'Siemens M52', '97355', 'SSM-12LE', '80608168'),\n(202, '65/66', 'Clear Creek & Old Ironside/Hell on Wheels', 'Green', 'Siemens M60', '170630', 'MMU2-16LEip', 'E2103907'),\n(203, '32', 'Clear Creek Rd. & Commerce (PX)', 'Green', 'Siemens M50', '123785', NULL, NULL),\n(204, '39', 'Clear Creek Rd. & Dakota Dr.', 'Green', 'Siemens M50', '123795', NULL, NULL),\n(205, '40', 'Clear Creek Rd. & Legends Way', 'Green', 'Siemens M50', '123778', NULL, NULL),\n(206, '58', 'Clear Creek Rd. & Turkey Run Rd.', 'Green', 'Siemens M52', '103521', NULL, NULL),\n(207, '61', 'Clements Dr. & Clark Rd.', 'Green', 'Siemens M52', '95473', 'SSM-12LE', '90800742'),\n(208, '64', 'East Range Rd. & Tedesco Way', 'Green', 'Siemens M60', '170516', 'MMU2-16LEip', 'E2067263'),\n(209, '67', 'Gray Eagle & Mohawk Drive', 'Green', 'Siemens M50', '146101', 'MMU2-16LEip', '140901010'),\n(210, '23', 'Legends Way & 21st ST & Central Dr.', 'Green', 'Siemens M52', '111400', 'MMU2-16LEip', '244705525100024'),\n(211, '24', 'Legends Way & 24th St.', 'Green', 'Siemens M60', '156772', 'MMU2-16LEip', '171100498'),\n(212, '29', 'Legends Way & 27th St.', 'Green', 'Siemens M50', '148066', 'MMU2-16LEip', '151009692'),\n(213, '9', 'Legends Way & 31st St.', 'Green', 'Siemens M60', '154795', 'MMU2-16LEip', '171100495'),\n(214, '8', 'Legends Way & 37th St.', 'Green', 'Siemens M60', '158393', 'MMU2-16LEip', '171100500'),\n(215, '35', 'Legends Way & 50th St.', 'Green', 'Siemens M60', '155529', 'MMU2-16LEip', '161003162'),\n(216, '34', 'Legends Way & 58th St.', 'Green', 'Siemens M60', '152869', 'MMU2-16LEip', '160509424'),\n(217, '13', 'Legends Way & 62nd St.', 'Green', 'Siemens M60', '155787', 'MMU2-16LEip', '170304909'),\n(218, '11', 'Legends Way & 72nd St.', 'Green', 'Siemens M60', '154799', 'MMU2-16LEip', '161001845'),\n(219, '36', 'Legends Way & Pleiku Dr.', 'Green', 'Siemens M60', '168237', 'MMU2-16LEipMMU2-16LEip', 'E1964830'),\n(220, '5', 'Legends Way & T. J. Mills Blvd.', 'Green', 'Siemens M60', '153081', 'MMU2-16LEip', '160311305'),\n(221, '60', 'Martin Dr. & Murphy', 'Green', 'Siemens M50', '146043', 'MMU2-16LEip', '150704948'),\n(222, '48', 'Martin Dr. & Warrior Way', 'Green', 'Siemens M50', '123790', 'MMU-16E', '101003443'),\n(223, '47', 'Rifles Ln. & Veterans', 'Green', 'Siemens M52', '110752', 'MMU2-16LEip', '170700603'),\n(224, '20', 'Santa Fe & Bluffs Ave.', 'Green', 'Siemens M50', '140391', 'MMU2-16LEip', '140205077'),\n(225, '14', 'Santa Fe & Wratten', 'Green', 'Siemens M50', '123793', 'MMU-16E', '101003439'),\n(226, '44', 'Santa Fe Ave. & 79th St.', 'Green', 'Siemens M60', '159721', 'MMU2-16LEip', '180101592'),\n(227, '17', 'Support Ave. & 58th St.', 'Green', 'Siemens M52', '88738', 'SSM-12L', '703-309'),\n(228, '25', 'Support Ave. & 62nd St.', 'Green', 'Siemens M60', '158479', 'MMU2-16LEip', '244705525100080'),\n(229, '26', 'Support Ave. & 72nd St.', 'Green', 'Siemens M52', '103474', 'LCD-12P', '608-012'),\n(230, '4', 'T. J. Mills Blvd. & 761st Tank Battalion Ave.', 'Green', 'Siemens M60', '155934', 'MMU2-16LEip', '170304911'),\n(231, '45/46', 'T. J. Mills Blvd. & Old Ironsides/Hell On Wheels', 'Green', 'Siemens M50', '123781', 'MMU-16E', '101003451'),\n(232, '56', 'T. J. Mills Blvd. & Phantom Warrior', 'Green', 'Siemens M60', '181122', 'MMU2-16LEip', '2865374'),\n(233, '3', 'Tank Destroyer & 24th St.', 'Green', 'Siemens M50', '123775', 'MMU-16LE', '101003453'),\n(234, '1', 'Tank Destroyer & 27th St.', 'Green', 'Siemens M50', '123780', 'MMU-16LE', '110310637'),\n(235, '6', 'Tank Destroyer & 31st St.', 'Green', 'Siemens M60', '161970', 'MMU2-16LEip', '180409560'),\n(236, '2', 'Tank Destroyer & 37th St.', 'Green', 'Siemens M52', '95472', 'MMU2-16LEip', '17111533'),\n(237, '18', 'Tank Destroyer & 58th St.', 'Green', 'Siemens M50', '123797', 'MMU-16LE', '061000398'),\n(238, '22', 'Tank Destroyer & 62nd St.', 'Green', 'Siemens M50', '123786', 'MMU-16LE', '101003452'),\n(239, '15', 'Tank Destroyer & 72nd St.', 'Green', 'Siemens M50', '123791', NULL, NULL),\n(240, '42', 'Tank Destroyer & 79th St.', 'Green', 'Siemens M50', '149902', 'MMU2-16LEip', '160210934'),\n(241, '7', 'Tank Destroyer & Casa Blanca', 'Green', 'Siemens M50', '123782', 'MMU-16LE', '101003442'),\n(242, '57', 'Tank Destroyer & Clarke Road', 'Green', 'Siemens M60', '175505', NULL, NULL),\n(243, '41', 'Tank Destroyer & Clear Creek Dr.', 'Green', 'Siemens M60', '158474', NULL, NULL),\n(244, '16', 'Tank Destroyer & Hood Stadium Rd./Commanche', 'Green', 'Siemens M52', '97591', NULL, NULL),\n(245, '55', 'Tank Destroyer & Muskogee St.', 'Green', 'Siemens M52', '97591', NULL, NULL),\n(246, '59', 'Tank Destroyer & New Railhead', 'Red', 'Siemens M52', '97587', NULL, NULL),\n(247, '21', 'Tank Destroyer & T. J. Mills', 'Green', 'Siemens M60', '155932', 'MMU-16LE', '101003436'),\n(248, '43', 'Tank Destroyer & Wratten Dr.', 'Green', 'Siemens M52', '85271', 'MMU-16LE', '110309529'),\n(249, '52', 'Warrior Way & 10th St.', 'Green', 'Siemens M60', '155528', 'MMU-16LE', '101001499'),\n(250, '50', 'Warrior Way & Fort Hood Bank Exit', 'Green', 'Siemens M50', '123789', 'MMU-16LE', '101003437'),\n(251, '51', 'Warrior Way & Fort Hood II Commissary Exit', 'Green', 'Siemens M52', '111399', 'MMU-16LE', '110310631'),\n(252, '63', 'West Range Rd. & Spearhead Rd.', 'Green', 'Siemens M60', '163724', 'MMU2-16LEip', 'E1681462');\n\nSELECT setval('intersections_id_seq', (SELECT MAX(id) FROM intersections));"
+}
+[
+  "[Object]",
+  "[Object]",
+  "[Object]",
+  "[Object]"
+]
