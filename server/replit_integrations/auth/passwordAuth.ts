@@ -48,7 +48,7 @@ export async function setupAuth(app: Express) {
   app.set("trust proxy", 1);
   app.use(getSession());
 
-  app.post("/api/login", async (req, res) => {
+  app.post("/api/auth/login", async (req, res) => {
     try {
       const { username, password } = req.body;
 
@@ -77,7 +77,7 @@ export async function setupAuth(app: Express) {
     }
   });
 
-  app.post("/api/logout", (req, res) => {
+  app.post("/api/auth/logout", (req, res) => {
     req.session.destroy((err) => {
       if (err) {
         return res.status(500).json({ message: "Logout failed" });
@@ -85,6 +85,97 @@ export async function setupAuth(app: Express) {
       res.clearCookie("connect.sid");
       res.json({ message: "Logged out successfully" });
     });
+  });
+
+  app.get("/api/auth/setup-status", async (_req, res) => {
+    try {
+      const allUsers = await db.select().from(users);
+      const hasAnyPassword = allUsers.some(u => u.passwordHash);
+      res.json({ needsSetup: !hasAnyPassword, userCount: allUsers.length });
+    } catch (error) {
+      console.error("Setup status error:", error);
+      res.status(500).json({ message: "Failed to check setup status" });
+    }
+  });
+
+  app.get("/api/auth/setup-users", async (_req, res) => {
+    try {
+      const allUsers = await db.select().from(users);
+      const hasAnyPassword = allUsers.some(u => u.passwordHash);
+      
+      if (hasAnyPassword) {
+        return res.status(403).json({ message: "Setup already completed" });
+      }
+
+      const safeUsers = allUsers.map(({ passwordHash, ...u }) => u);
+      res.json(safeUsers);
+    } catch (error) {
+      console.error("Setup users error:", error);
+      res.status(500).json({ message: "Failed to fetch users" });
+    }
+  });
+
+  app.post("/api/auth/setup", async (req, res) => {
+    try {
+      const allUsers = await db.select().from(users);
+      const hasAnyPassword = allUsers.some(u => u.passwordHash);
+      
+      if (hasAnyPassword) {
+        return res.status(403).json({ message: "Setup already completed" });
+      }
+
+      const { username, password, userId, firstName, lastName } = req.body;
+
+      if (!username || !password) {
+        return res.status(400).json({ message: "Username and password are required" });
+      }
+
+      if (password.length < 4) {
+        return res.status(400).json({ message: "Password must be at least 4 characters" });
+      }
+
+      const passwordHash = await hashPassword(password);
+
+      if (userId) {
+        const [updated] = await db
+          .update(users)
+          .set({ 
+            username, 
+            passwordHash,
+            firstName: firstName || undefined,
+            lastName: lastName || undefined,
+            updatedAt: new Date() 
+          })
+          .where(eq(users.id, userId))
+          .returning();
+        
+        if (!updated) {
+          return res.status(404).json({ message: "User not found" });
+        }
+
+        req.session.userId = updated.id;
+        const { passwordHash: _, ...safeUser } = updated;
+        return res.json(safeUser);
+      } else {
+        const user = await createUser({
+          username,
+          password,
+          firstName: firstName || "Admin",
+          lastName: lastName || "User",
+          role: "admin",
+        });
+
+        req.session.userId = user.id;
+        const { passwordHash: _, ...safeUser } = user;
+        return res.json(safeUser);
+      }
+    } catch (error: any) {
+      console.error("Setup error:", error);
+      if (error.code === "23505") {
+        return res.status(400).json({ message: "Username already exists" });
+      }
+      res.status(500).json({ message: "Setup failed" });
+    }
   });
 }
 

@@ -11,6 +11,7 @@ import Troubleshooting from "@/pages/Troubleshooting";
 import AdminUsers from "@/pages/AdminUsers";
 import Landing from "@/pages/Landing";
 import Login from "@/pages/Login";
+import Setup from "@/pages/Setup";
 import NotFound from "@/pages/not-found";
 import { AuthProvider, useAuthContext } from "@/contexts/AuthContext";
 import { Loader2 } from "lucide-react";
@@ -42,6 +43,10 @@ function AuthenticatedApp() {
 
   if (location === "/login") {
     return <Login />;
+  }
+
+  if (location === "/setup") {
+    return <Setup />;
   }
 
   if (!isAuthenticated) {
