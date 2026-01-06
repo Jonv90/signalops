@@ -179,7 +179,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                       <FormLabel>Arrival Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
-                      <SelectContent className="bg-popover border-border shadow-md z-[100]">
+                      <SelectContent className="bg-white dark:bg-slate-950 border-border shadow-md z-[100] opacity-100">
                         <SelectItem value="Flash" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Flash</SelectItem>
                         <SelectItem value="Dark" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Dark</SelectItem>
                         <SelectItem value="Normal" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Normal</SelectItem>
@@ -197,7 +197,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                       <FormLabel className="flex items-center gap-2"><Thermometer className="h-4 w-4" /> Weather</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
-                      <SelectContent className="bg-popover border-border shadow-md z-[100]">
+                      <SelectContent className="bg-white dark:bg-slate-950 border-border shadow-md z-[100] opacity-100">
                         <SelectItem value="Dry" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Dry</SelectItem>
                         <SelectItem value="Rain" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Rain</SelectItem>
                         <SelectItem value="Snow" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Snow</SelectItem>
@@ -233,7 +233,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                       <FormLabel>MMU/CMU Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
-                        <SelectContent className="bg-popover border-border shadow-md z-[100]">
+                        <SelectContent className="bg-white dark:bg-slate-950 border-border shadow-md z-[100] opacity-100">
                           <SelectItem value="Clear" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Clear</SelectItem>
                           <SelectItem value="Conflict" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Conflict</SelectItem>
                           <SelectItem value="Red Fail" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Red Fail</SelectItem>
@@ -286,7 +286,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                       <FormLabel className="flex items-center gap-2"><Wrench className="h-4 w-4" /> Component Replaced</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
-                        <SelectContent className="bg-popover border-border shadow-md z-[100]">
+                        <SelectContent className="bg-white dark:bg-slate-950 border-border shadow-md z-[100] opacity-100">
                           <SelectItem value="Load Switch" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Load Switch</SelectItem>
                           <SelectItem value="MMU" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">MMU</SelectItem>
                           <SelectItem value="Controller" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Controller</SelectItem>
@@ -332,7 +332,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                     <FormLabel className="flex items-center gap-2"><Search className="h-4 w-4" /> Category</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
-                      <SelectContent className="bg-popover border-border shadow-md z-[100]">
+                      <SelectContent className="bg-white dark:bg-slate-950 border-border shadow-md z-[100] opacity-100">
                         <SelectItem value="Equipment Failure" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Equipment Failure</SelectItem>
                         <SelectItem value="Weather" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Weather</SelectItem>
                         <SelectItem value="Vandalism" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Vandalism</SelectItem>
@@ -366,7 +366,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                     <FormLabel className="flex items-center gap-2 font-bold"><HelpCircle className="h-4 w-4" /> Follow-up Needed?</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl><SelectTrigger className="w-[80px] bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
-                      <SelectContent className="bg-popover border-border shadow-md z-[100]">
+                      <SelectContent className="bg-white dark:bg-slate-950 border-border shadow-md z-[100] opacity-100">
                         <SelectItem value="Yes" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Yes</SelectItem>
                         <SelectItem value="No" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">No</SelectItem>
                       </SelectContent>
