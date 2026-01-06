@@ -14,8 +14,29 @@ export const fieldLogs = pgTable("field_logs", {
   id: serial("id").primaryKey(),
   intersectionId: integer("intersection_id").notNull(), 
   date: timestamp("date").notNull().defaultNow(),
+  technician: text("technician").notNull(),
+  
+  // Initial State
+  arrivalStatus: text("arrival_status", { enum: ["Flash", "Dark", "Normal", "Reported Error"] }).notNull(),
+  weather: text("weather", { enum: ["Dry", "Rain", "Snow", "High Heat", "Construction Nearby"] }).notNull(),
+  
+  // Diagnostic Data
+  controllerModel: text("controller_model").notNull(),
+  mmuStatus: text("mmu_status", { enum: ["Clear", "Conflict", "Red Fail", "Dual Indication", "24V"] }).notNull(),
   errorCode: text("error_code").notNull(),
-  fixAction: text("fix_action").notNull(),
+  affectedPhases: text("affected_phases").notNull(),
+  
+  // Action Taken
+  componentReplaced: text("component_replaced", { enum: ["Load Switch", "MMU", "Controller", "Power Supply", "Bulb", "None"] }).notNull(),
+  componentSlotId: text("component_slot_id"),
+  workPerformed: text("work_performed").notNull(),
+  
+  // Root Cause
+  rootCauseCategory: text("root_cause_category", { enum: ["Equipment Failure", "Weather", "Vandalism", "Human Error", "Vibration", "Unknown"] }).notNull(),
+  notes: text("notes"),
+  
+  // Follow-up
+  followUpNeeded: text("follow_up_needed", { enum: ["Yes", "No"] }).notNull(),
 });
 
 export const intersectionsRelations = relations(intersections, ({ many }) => ({

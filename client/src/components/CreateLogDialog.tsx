@@ -5,7 +5,7 @@ import { insertFieldLogSchema } from "@shared/schema";
 import { z } from "zod";
 import { useCreateLog, useDiagnoseError } from "@/hooks/use-logs";
 import { useIntersections } from "@/hooks/use-intersections";
-import { Loader2, Sparkles, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Loader2, Sparkles, MapPin, User, Thermometer, Info, Wrench, Search, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -52,8 +52,19 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
     resolver: zodResolver(formSchema),
     defaultValues: {
       date: new Date(),
+      technician: "",
+      arrivalStatus: "Normal",
+      weather: "Dry",
+      controllerModel: "",
+      mmuStatus: "Clear",
       errorCode: "",
-      fixAction: "",
+      affectedPhases: "",
+      componentReplaced: "None",
+      componentSlotId: "",
+      workPerformed: "",
+      rootCauseCategory: "Unknown",
+      notes: "",
+      followUpNeeded: "No",
     },
   });
 
@@ -61,23 +72,20 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
   
   const handleDiagnose = async () => {
     if (!errorCode) return;
-    
     try {
       const result = await diagnose.mutateAsync({ errorCode });
-      
-      form.setValue("fixAction", 
+      form.setValue("workPerformed", 
         `${result.advice}\n\nSteps:\n${result.steps.map(s => `- ${s}`).join('\n')}`
       );
-      
       toast({
         title: "AI Diagnosis Complete",
-        description: "Suggested fix actions have been added to the form.",
+        description: "Suggested diagnostic steps added to work performed.",
       });
     } catch (error) {
       toast({
         variant: "destructive",
         title: "Diagnosis Failed",
-        description: "Could not get AI suggestions at this time.",
+        description: "Could not get AI suggestions.",
       });
     }
   };
@@ -87,7 +95,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
       await createLog.mutateAsync(data);
       toast({
         title: "Log Created",
-        description: "Field log has been successfully recorded.",
+        description: "Field log successfully recorded.",
       });
       setOpen(false);
       form.reset();
@@ -95,7 +103,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error instanceof Error ? error.message : "Failed to create log",
+        description: "Failed to create log",
       });
     }
   };
@@ -103,39 +111,41 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="sm:max-w-[600px] bg-card">
+      <DialogContent className="sm:max-w-[700px] max-h-[90vh] overflow-y-auto bg-card">
         <DialogHeader>
           <DialogTitle className="text-2xl font-display">New Field Log</DialogTitle>
-          <DialogDescription>
-            Record maintenance activity or error reports for an intersection.
-          </DialogDescription>
+          <DialogDescription>Record detailed maintenance activity.</DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 mt-4">
-            <div className="grid grid-cols-2 gap-4">
+            {/* Header Info */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-muted/30 rounded-lg">
+              <FormField
+                control={form.control}
+                name="date"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="flex items-center gap-2"><Info className="h-4 w-4" /> Date/Time</FormLabel>
+                    <FormControl>
+                      <Input type="datetime-local" {...field} value={field.value ? new Date(field.value).toISOString().slice(0, 16) : ''} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
               <FormField
                 control={form.control}
                 name="intersectionId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Intersection</FormLabel>
-                    <Select 
-                      onValueChange={field.onChange} 
-                      defaultValue={field.value?.toString()}
-                    >
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select location" />
-                        </SelectTrigger>
-                      </FormControl>
+                    <FormLabel className="flex items-center gap-2"><MapPin className="h-4 w-4" /> Intersection</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value?.toString()}>
+                      <FormControl><SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger></FormControl>
                       <SelectContent>
-                        {intersections?.map((intersection) => (
-                          <SelectItem 
-                            key={intersection.id} 
-                            value={intersection.id.toString()}
-                          >
-                            {intersection.customId ? `[ID: ${intersection.customId}] ` : ""}{intersection.locationName}
+                        {intersections?.map(i => (
+                          <SelectItem key={i.id} value={i.id.toString()}>
+                            {i.customId ? `[${i.customId}] ` : ""}{i.locationName}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -144,97 +154,233 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                   </FormItem>
                 )}
               />
-
               <FormField
                 control={form.control}
-                name="date"
+                name="technician"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Date & Time</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="datetime-local" 
-                        {...field} 
-                        value={field.value ? new Date(field.value).toISOString().slice(0, 16) : ''}
-                      />
-                    </FormControl>
+                    <FormLabel className="flex items-center gap-2"><User className="h-4 w-4" /> Technician</FormLabel>
+                    <FormControl><Input placeholder="Name" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
             </div>
 
-            <FormField
-              control={form.control}
-              name="errorCode"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Error Code / Issue</FormLabel>
-                  <div className="flex gap-2">
-                    <FormControl>
-                      <Input placeholder="e.g. Red Fail, MMU Flash" {...field} />
-                    </FormControl>
-                    {field.value && (
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="icon"
-                        className="shrink-0 border-primary/20 text-primary hover:bg-primary/5 hover:text-primary"
-                        onClick={handleDiagnose}
-                        disabled={diagnose.isPending}
-                        title="Ask AI Assistant"
-                      >
-                        {diagnose.isPending ? (
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                        ) : (
-                          <Sparkles className="h-4 w-4" />
-                        )}
-                      </Button>
-                    )}
-                  </div>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            {diagnose.data && (
-              <div className="bg-primary/5 border border-primary/10 rounded-lg p-4 text-sm animate-in fade-in slide-in-from-top-2">
-                <div className="flex items-start gap-2 text-primary font-medium mb-2">
-                  <Sparkles className="h-4 w-4 mt-0.5" />
-                  AI Suggestion
-                </div>
-                <div className="text-muted-foreground space-y-2">
-                  <p>{diagnose.data.advice}</p>
-                </div>
+            {/* 1. Initial State */}
+            <div className="space-y-4">
+              <h4 className="font-bold border-b pb-2">1. Initial State</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="arrivalStatus"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Arrival Status</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
+                        <SelectContent>
+                          <SelectItem value="Flash">Flash</SelectItem>
+                          <SelectItem value="Dark">Dark</SelectItem>
+                          <SelectItem value="Normal">Normal</SelectItem>
+                          <SelectItem value="Reported Error">Reported Error</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="weather"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-2"><Thermometer className="h-4 w-4" /> Weather</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
+                        <SelectContent>
+                          <SelectItem value="Dry">Dry</SelectItem>
+                          <SelectItem value="Rain">Rain</SelectItem>
+                          <SelectItem value="Snow">Snow</SelectItem>
+                          <SelectItem value="High Heat">High Heat</SelectItem>
+                          <SelectItem value="Construction Nearby">Construction Nearby</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </FormItem>
+                  )}
+                />
               </div>
-            )}
+            </div>
 
-            <FormField
-              control={form.control}
-              name="fixAction"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Action Taken</FormLabel>
-                  <FormControl>
-                    <Textarea 
-                      placeholder="Describe the fix or diagnostic steps taken..." 
-                      className="min-h-[120px]"
-                      {...field} 
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {/* 2. Diagnostic Data */}
+            <div className="space-y-4">
+              <h4 className="font-bold border-b pb-2">2. Diagnostic Data</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="controllerModel"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Controller Model</FormLabel>
+                      <FormControl><Input placeholder="e.g. Cobalt" {...field} /></FormControl>
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="mmuStatus"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>MMU/CMU Status</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
+                        <SelectContent>
+                          <SelectItem value="Clear">Clear</SelectItem>
+                          <SelectItem value="Conflict">Conflict</SelectItem>
+                          <SelectItem value="Red Fail">Red Fail</SelectItem>
+                          <SelectItem value="Dual Indication">Dual Indication</SelectItem>
+                          <SelectItem value="24V">24V</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="errorCode"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Error Code</FormLabel>
+                      <div className="flex gap-2">
+                        <FormControl><Input placeholder="from display" {...field} /></FormControl>
+                        {field.value && (
+                          <Button type="button" variant="outline" size="icon" onClick={handleDiagnose} disabled={diagnose.isPending}>
+                            {diagnose.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+                          </Button>
+                        )}
+                      </div>
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="affectedPhases"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Affected Phases</FormLabel>
+                      <FormControl><Input placeholder="e.g. 2 & 6" {...field} /></FormControl>
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
 
-            <div className="flex justify-end gap-3 pt-4">
-              <Button variant="outline" type="button" onClick={() => setOpen(false)}>
-                Cancel
-              </Button>
-              <Button type="submit" disabled={createLog.isPending}>
-                {createLog.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Submit Log
-              </Button>
+            {/* 3. Action Taken */}
+            <div className="space-y-4">
+              <h4 className="font-bold border-b pb-2">3. Action Taken</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="componentReplaced"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-2"><Wrench className="h-4 w-4" /> Component Replaced</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
+                        <SelectContent>
+                          <SelectItem value="Load Switch">Load Switch</SelectItem>
+                          <SelectItem value="MMU">MMU</SelectItem>
+                          <SelectItem value="Controller">Controller</SelectItem>
+                          <SelectItem value="Power Supply">Power Supply</SelectItem>
+                          <SelectItem value="Bulb">Bulb</SelectItem>
+                          <SelectItem value="None">None</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="componentSlotId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Component Slot/ID</FormLabel>
+                      <FormControl><Input placeholder="Slot #" {...field} value={field.value || ""} /></FormControl>
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <FormField
+                control={form.control}
+                name="workPerformed"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Work Performed</FormLabel>
+                    <FormControl><Textarea className="min-h-[100px]" {...field} /></FormControl>
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            {/* 4. Root Cause */}
+            <div className="space-y-4">
+              <h4 className="font-bold border-b pb-2">4. Root Cause</h4>
+              <FormField
+                control={form.control}
+                name="rootCauseCategory"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="flex items-center gap-2"><Search className="h-4 w-4" /> Category</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
+                      <SelectContent>
+                        <SelectItem value="Equipment Failure">Equipment Failure</SelectItem>
+                        <SelectItem value="Weather">Weather</SelectItem>
+                        <SelectItem value="Vandalism">Vandalism</SelectItem>
+                        <SelectItem value="Human Error">Human Error</SelectItem>
+                        <SelectItem value="Vibration">Vibration</SelectItem>
+                        <SelectItem value="Unknown">Unknown</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="notes"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Notes</FormLabel>
+                    <FormControl><Textarea className="min-h-[80px]" {...field} value={field.value || ""} /></FormControl>
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            {/* 5. Follow-up */}
+            <div className="p-4 bg-muted/30 rounded-lg flex items-center justify-between">
+              <FormField
+                control={form.control}
+                name="followUpNeeded"
+                render={({ field }) => (
+                  <FormItem className="flex items-center gap-4 space-y-0">
+                    <FormLabel className="flex items-center gap-2 font-bold"><HelpCircle className="h-4 w-4" /> Follow-up Needed?</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl><SelectTrigger className="w-[80px]"><SelectValue /></SelectTrigger></FormControl>
+                      <SelectContent>
+                        <SelectItem value="Yes">Yes</SelectItem>
+                        <SelectItem value="No">No</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </FormItem>
+                )}
+              />
+              <div className="flex gap-3">
+                <Button variant="outline" type="button" onClick={() => setOpen(false)}>Cancel</Button>
+                <Button type="submit" disabled={createLog.isPending}>
+                  {createLog.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  Submit
+                </Button>
+              </div>
             </div>
           </form>
         </Form>

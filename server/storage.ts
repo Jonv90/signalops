@@ -54,8 +54,19 @@ export class DatabaseStorage implements IStorage {
         id: fieldLogs.id,
         intersectionId: fieldLogs.intersectionId,
         date: fieldLogs.date,
+        technician: fieldLogs.technician,
+        arrivalStatus: fieldLogs.arrivalStatus,
+        weather: fieldLogs.weather,
+        controllerModel: fieldLogs.controllerModel,
+        mmuStatus: fieldLogs.mmuStatus,
         errorCode: fieldLogs.errorCode,
-        fixAction: fieldLogs.fixAction,
+        affectedPhases: fieldLogs.affectedPhases,
+        componentReplaced: fieldLogs.componentReplaced,
+        componentSlotId: fieldLogs.componentSlotId,
+        workPerformed: fieldLogs.workPerformed,
+        rootCauseCategory: fieldLogs.rootCauseCategory,
+        notes: fieldLogs.notes,
+        followUpNeeded: fieldLogs.followUpNeeded,
         intersection: intersections
       })
       .from(fieldLogs)
