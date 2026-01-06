@@ -116,6 +116,19 @@ const troubleshootingSteps = [
       "Check SDLC cables, BIU failure, or overlapping overlaps."
     ],
     commonFix: "Latching Fault. Check SDLC integrity or recycle power (for No Exit)."
+  },
+  {
+    issue: "Field Checks",
+    symptoms: "Mismatch between controller output and sensed field signal input.",
+    steps: [
+      "MMU compares Type 0 command frame to actual field voltage.",
+      "Trigger occurs when controller output and field input do not match.",
+      "Monitoring can be enabled or disabled per channel.",
+      "Example: Controller sets Ch 2/6 Green, but Ch 8 Green activates via short.",
+      "Inspect for field wiring short circuits.",
+      "Check for mismatched programming between controller and MMU."
+    ],
+    commonFix: "Latching Fault. Repair field wiring shorts or fix channel programming."
   }
 ];
 
