@@ -1,6 +1,5 @@
 import type { RequestHandler } from "express";
-import { isAuthenticated } from "./replitAuth";
-import { authStorage } from "./storage";
+import { isAuthenticated } from "./passwordAuth";
 
 export type UserRole = "admin" | "tech" | "readonly";
 
@@ -9,14 +8,9 @@ export const requireRole = (...allowedRoles: UserRole[]): RequestHandler[] => {
     isAuthenticated,
     async (req: any, res, next) => {
       try {
-        const userId = req.user?.claims?.sub;
-        if (!userId) {
-          return res.status(401).json({ message: "Unauthorized" });
-        }
-
-        const user = await authStorage.getUser(userId);
+        const user = req.user;
         if (!user) {
-          return res.status(401).json({ message: "User not found" });
+          return res.status(401).json({ message: "Unauthorized" });
         }
 
         const userRole = user.role as UserRole || "readonly";
