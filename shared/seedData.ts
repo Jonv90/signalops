@@ -70,9 +70,18 @@ export const initialIntersections = [
 
 export async function seedIntersections() {
   const existingCount = await db.select({ count: sql`count(*)` }).from(intersections);
-  if (Number(existingCount[0].count) > 0) return;
+  
+  // Check if we have the "Intersection 1" placeholder
+  const placeholder = await db.select().from(intersections).where(sql`location_name = 'Intersection 1 - Main St. & 7th Ave'`).limit(1);
+
+  if (Number(existingCount[0].count) > 0 && placeholder.length === 0) return;
 
   console.log("Seeding initial intersections...");
+  // Clear placeholders if they exist
+  if (placeholder.length > 0) {
+    await db.delete(intersections).where(sql`location_name = 'Intersection 1 - Main St. & 7th Ave'`);
+  }
+
   for (const intersection of initialIntersections) {
     await db.insert(intersections).values({
       customId: intersection.customId,
