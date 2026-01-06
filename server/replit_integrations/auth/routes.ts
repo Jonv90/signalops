@@ -57,4 +57,31 @@ export function registerAuthRoutes(app: Express): void {
       res.status(500).json({ message: "Failed to update role" });
     }
   });
+
+  // Admin: Delete user
+  app.delete("/api/admin/users/:id", ...requireAdmin, async (req: any, res) => {
+    try {
+      const { id } = req.params;
+      const currentUserId = req.user.claims.sub;
+      
+      // Prevent self-deletion
+      if (id === currentUserId) {
+        return res.status(400).json({ message: "Cannot delete your own account" });
+      }
+
+      const [deleted] = await db
+        .delete(users)
+        .where(eq(users.id, id))
+        .returning();
+      
+      if (!deleted) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      res.json({ message: "User deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting user:", error);
+      res.status(500).json({ message: "Failed to delete user" });
+    }
+  });
 }

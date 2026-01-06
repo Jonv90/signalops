@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { useAuthContext } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { Loader2, Users, Shield, Wrench, Eye } from "lucide-react";
+import { Loader2, Users, Shield, Wrench, Eye, Trash2 } from "lucide-react";
 import type { User } from "@shared/models/auth";
 
 const roleIcons = {
@@ -48,6 +48,25 @@ export default function AdminUsers() {
       toast({ title: "Failed to update role", variant: "destructive" });
     },
   });
+
+  const deleteUserMutation = useMutation({
+    mutationFn: async (userId: string) => {
+      return apiRequest("DELETE", `/api/admin/users/${userId}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+      toast({ title: "User removed successfully" });
+    },
+    onError: () => {
+      toast({ title: "Failed to remove user", variant: "destructive" });
+    },
+  });
+
+  const handleDeleteUser = (user: User) => {
+    if (confirm(`Are you sure you want to remove ${user.firstName} ${user.lastName}? This cannot be undone.`)) {
+      deleteUserMutation.mutate(user.id);
+    }
+  };
 
   if (!isAdmin) {
     return (
@@ -135,6 +154,19 @@ export default function AdminUsers() {
                         <SelectItem value="readonly">Read Only</SelectItem>
                       </SelectContent>
                     </Select>
+
+                    {!isCurrentUser && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-muted-foreground hover:text-destructive"
+                        onClick={() => handleDeleteUser(user)}
+                        disabled={deleteUserMutation.isPending}
+                        data-testid={`button-delete-user-${user.id}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    )}
                   </div>
                 </div>
               );
