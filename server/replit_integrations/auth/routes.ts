@@ -74,6 +74,57 @@ export function registerAuthRoutes(app: Express): void {
     }
   });
 
+  // Admin: Update user details
+  app.patch("/api/admin/users/:id", ...requireAdmin, async (req: any, res) => {
+    try {
+      const { id } = req.params;
+      const { username, password, firstName, lastName, email, role } = req.body;
+      
+      const updateData: any = { updatedAt: new Date() };
+      
+      if (username !== undefined) {
+        const existing = await db.select().from(users).where(eq(users.username, username));
+        if (existing.length > 0 && existing[0].id !== id) {
+          return res.status(400).json({ message: "Username already exists" });
+        }
+        updateData.username = username;
+      }
+      
+      if (password) {
+        if (password.length < 4) {
+          return res.status(400).json({ message: "Password must be at least 4 characters" });
+        }
+        updateData.passwordHash = await hashPassword(password);
+      }
+      
+      if (firstName !== undefined) updateData.firstName = firstName;
+      if (lastName !== undefined) updateData.lastName = lastName;
+      if (email !== undefined) updateData.email = email;
+      if (role !== undefined) {
+        if (!["admin", "tech", "readonly"].includes(role)) {
+          return res.status(400).json({ message: "Invalid role" });
+        }
+        updateData.role = role;
+      }
+
+      const [updated] = await db
+        .update(users)
+        .set(updateData)
+        .where(eq(users.id, id))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      const { passwordHash, ...safeUser } = updated;
+      res.json(safeUser);
+    } catch (error) {
+      console.error("Error updating user:", error);
+      res.status(500).json({ message: "Failed to update user" });
+    }
+  });
+
   // Admin: Update user role
   app.patch("/api/admin/users/:id/role", ...requireAdmin, async (req: any, res) => {
     try {

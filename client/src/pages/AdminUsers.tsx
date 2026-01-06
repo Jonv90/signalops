@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { useAuthContext } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { Loader2, Users, Shield, Wrench, Eye, Trash2, UserPlus } from "lucide-react";
+import { Loader2, Users, Shield, Wrench, Eye, Trash2, UserPlus, Pencil } from "lucide-react";
 import type { User } from "@shared/models/auth";
 
 const roleIcons = {
@@ -35,6 +35,16 @@ export default function AdminUsers() {
   const { isAdmin, user: currentUser } = useAuthContext();
   const { toast } = useToast();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [editingUser, setEditingUser] = useState<User | null>(null);
+  const [editForm, setEditForm] = useState({
+    username: "",
+    password: "",
+    firstName: "",
+    lastName: "",
+    email: "",
+    role: "readonly",
+  });
   const [newUser, setNewUser] = useState({
     username: "",
     password: "",
@@ -89,6 +99,54 @@ export default function AdminUsers() {
       toast({ title: "Failed to remove user", variant: "destructive" });
     },
   });
+
+  const editUserMutation = useMutation({
+    mutationFn: async ({ userId, data }: { userId: string; data: any }) => {
+      return apiRequest("PATCH", `/api/admin/users/${userId}`, data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      toast({ title: "User updated successfully" });
+      setIsEditOpen(false);
+      setEditingUser(null);
+    },
+    onError: (error: Error) => {
+      toast({ title: "Failed to update user", description: error.message, variant: "destructive" });
+    },
+  });
+
+  const openEditDialog = (user: User) => {
+    setEditingUser(user);
+    setEditForm({
+      username: user.username || "",
+      password: "",
+      firstName: user.firstName || "",
+      lastName: user.lastName || "",
+      email: user.email || "",
+      role: user.role || "readonly",
+    });
+    setIsEditOpen(true);
+  };
+
+  const handleEditUser = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingUser) return;
+    
+    const data: any = {
+      username: editForm.username,
+      firstName: editForm.firstName,
+      lastName: editForm.lastName,
+      email: editForm.email,
+      role: editForm.role,
+    };
+    
+    if (editForm.password) {
+      data.password = editForm.password;
+    }
+    
+    editUserMutation.mutate({ userId: editingUser.id, data });
+  };
 
   const handleDeleteUser = (user: User) => {
     if (confirm(`Are you sure you want to remove ${user.firstName} ${user.lastName}? This cannot be undone.`)) {
@@ -225,6 +283,99 @@ export default function AdminUsers() {
             </form>
           </DialogContent>
         </Dialog>
+
+        <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Edit User</DialogTitle>
+              <DialogDescription>
+                Update user details. Leave password blank to keep it unchanged.
+              </DialogDescription>
+            </DialogHeader>
+            <form onSubmit={handleEditUser} className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="edit-firstName">First Name</Label>
+                  <Input
+                    id="edit-firstName"
+                    value={editForm.firstName}
+                    onChange={(e) => setEditForm({ ...editForm, firstName: e.target.value })}
+                    required
+                    data-testid="input-edit-first-name"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit-lastName">Last Name</Label>
+                  <Input
+                    id="edit-lastName"
+                    value={editForm.lastName}
+                    onChange={(e) => setEditForm({ ...editForm, lastName: e.target.value })}
+                    required
+                    data-testid="input-edit-last-name"
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-username">Username</Label>
+                <Input
+                  id="edit-username"
+                  value={editForm.username}
+                  onChange={(e) => setEditForm({ ...editForm, username: e.target.value })}
+                  required
+                  data-testid="input-edit-username"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-email">Email (optional)</Label>
+                <Input
+                  id="edit-email"
+                  type="email"
+                  value={editForm.email}
+                  onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
+                  data-testid="input-edit-email"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-password">New Password (optional)</Label>
+                <Input
+                  id="edit-password"
+                  type="password"
+                  value={editForm.password}
+                  onChange={(e) => setEditForm({ ...editForm, password: e.target.value })}
+                  placeholder="Leave blank to keep current password"
+                  minLength={4}
+                  data-testid="input-edit-password"
+                />
+                <p className="text-xs text-muted-foreground">Minimum 4 characters if changing</p>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-role">Role</Label>
+                <Select value={editForm.role} onValueChange={(role) => setEditForm({ ...editForm, role })}>
+                  <SelectTrigger data-testid="select-edit-role">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="admin">Admin</SelectItem>
+                    <SelectItem value="tech">Technician</SelectItem>
+                    <SelectItem value="readonly">Read Only</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <Button 
+                type="submit" 
+                className="w-full" 
+                disabled={editUserMutation.isPending}
+                data-testid="button-submit-edit-user"
+              >
+                {editUserMutation.isPending ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  "Save Changes"
+                )}
+              </Button>
+            </form>
+          </DialogContent>
+        </Dialog>
       </div>
 
       <Card>
@@ -290,6 +441,15 @@ export default function AdminUsers() {
                         <SelectItem value="readonly">Read Only</SelectItem>
                       </SelectContent>
                     </Select>
+
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => openEditDialog(user)}
+                      data-testid={`button-edit-user-${user.id}`}
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </Button>
 
                     {!isCurrentUser && (
                       <Button
