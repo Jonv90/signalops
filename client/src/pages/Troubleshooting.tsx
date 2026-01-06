@@ -10,9 +10,35 @@ const troubleshootingSteps = [
       "Check the MMU display for specific fault codes (e.g., conflict, dual indication).",
       "Inspect load switches for any stuck or failed indicators.",
       "Verify that the program card is seated correctly.",
-      "Check for loose wiring in the backplane or terminal blocks."
+      "Check for loose wiring in the backplane or terminal blocks.",
+      "Check 24V DC monitor status; ensure power supply is within range (22-26V).",
+      "Look for moisture or ants in the cabinet that could cause low-resistance paths."
     ],
-    commonFix: "Reset MMU or replace faulty load switch."
+    commonFix: "Reset MMU or replace faulty load switch. Check power supply if 24V error persists."
+  },
+  {
+    issue: "Controller 'No Communications'",
+    symptoms: "Controller is running but central system cannot see it.",
+    steps: [
+      "Verify IP address settings in the controller's Network menu.",
+      "Check fiber or radio link lights on the modem/transceiver.",
+      "Inspect RJ45 connections for corrosion or loose pins.",
+      "Reboot the network switch or PoE injector.",
+      "Check if the cabinet UPS has dropped power to the comms equipment."
+    ],
+    commonFix: "Reseat cables or power cycle communications equipment."
+  },
+  {
+    issue: "Preemption Not Clearing",
+    symptoms: "Intersection stays on green/red for one direction indefinitely.",
+    steps: [
+      "Check the preemption card for active calls (LEDs).",
+      "Inspect optical detectors for dirt, snow, or bird nests.",
+      "Verify detector wiring at the terminal strip.",
+      "Check controller 'Special Functions' menu for stuck inputs.",
+      "Ensure the emergency vehicle isn't parked nearby with a 'hot' emitter."
+    ],
+    commonFix: "Clean detector lens or replace faulty discriminator card."
   },
   {
     issue: "Red Fail",
@@ -21,7 +47,8 @@ const troubleshootingSteps = [
       "Verify power at the signal head with a voltmeter.",
       "Check the load switch for the corresponding channel.",
       "Inspect the LED module for visible damage or failure.",
-      "Check field wire connections in the cabinet."
+      "Check field wire connections in the cabinet.",
+      "Verify 'Red Enable' jumpers are properly installed on the MMU backplane."
     ],
     commonFix: "Replace LED module or load switch."
   },
@@ -32,7 +59,8 @@ const troubleshootingSteps = [
       "Check the loop amplifier display for 'Open' or 'Short' indications.",
       "Inspect the loop lead-in at the pull box for damage.",
       "Verify loop resistance and insulation with a megohmmeter if possible.",
-      "Try retuning the detector amplifier."
+      "Try retuning the detector amplifier.",
+      "Check for pavement failure or utility cuts through the loop wires."
     ],
     commonFix: "Retune amplifier or repair damaged loop lead-in."
   },
@@ -43,7 +71,8 @@ const troubleshootingSteps = [
       "Check the radio or modem for power and signal strength LEDs.",
       "Verify network cables (Cat5e/Cat6) are securely plugged in.",
       "Restart the communication device.",
-      "Ping the device from the central office to check connectivity."
+      "Ping the device from the central office to check connectivity.",
+      "Ensure antenna is aligned correctly if using wireless links."
     ],
     commonFix: "Restart modem or replace faulty network cable."
   }
