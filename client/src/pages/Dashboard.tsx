@@ -173,7 +173,7 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      {/* Quick Status List */}
+      {/* Critical Intersections */}
       <Card className="shadow-md">
         <CardHeader>
           <CardTitle>Critical Intersections</CardTitle>
@@ -196,6 +196,34 @@ export default function Dashboard() {
             <div className="flex flex-col items-center justify-center py-8 text-muted-foreground">
               <CheckCircle className="h-10 w-10 text-emerald-500/50 mb-3" />
               <p>All systems operational. No critical failures.</p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Attention Needed Intersections */}
+      <Card className="shadow-md">
+        <CardHeader>
+          <CardTitle>Attention Needed</CardTitle>
+          <CardDescription>Locations currently reporting Yellow status</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {(statusCounts?.Yellow || 0) > 0 ? (
+            <div className="space-y-4">
+              {intersections?.filter(i => i.assetHealth === 'Yellow').map(intersection => (
+                <div key={intersection.id} className="flex items-center justify-between p-3 rounded-lg bg-amber-50 border border-amber-100 dark:bg-amber-900/10 dark:border-amber-900/50">
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="h-5 w-5 text-amber-500" />
+                    <span className="font-medium text-amber-900 dark:text-amber-100">{intersection.locationName}</span>
+                  </div>
+                  <StatusBadge status="Yellow" size="sm" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col items-center justify-center py-8 text-muted-foreground">
+              <CheckCircle className="h-10 w-10 text-emerald-500/50 mb-3" />
+              <p>No intersections requiring attention.</p>
             </div>
           )}
         </CardContent>
