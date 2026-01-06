@@ -52,6 +52,12 @@ export function registerAuthRoutes(app: Express): void {
         return res.status(400).json({ message: "Password must be at least 4 characters" });
       }
 
+      const validRoles = ["admin", "tech", "readonly"];
+      const userRole = role || "readonly";
+      if (!validRoles.includes(userRole)) {
+        return res.status(400).json({ message: "Invalid role. Must be admin, tech, or readonly" });
+      }
+
       const existing = await db.select().from(users).where(eq(users.username, username));
       if (existing.length > 0) {
         return res.status(400).json({ message: "Username already exists" });
@@ -63,14 +69,15 @@ export function registerAuthRoutes(app: Express): void {
         firstName,
         lastName,
         email,
-        role: role || "readonly",
+        role: userRole as "admin" | "tech" | "readonly",
       });
 
       const { passwordHash, ...safeUser } = user;
       res.status(201).json(safeUser);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error creating user:", error);
-      res.status(500).json({ message: "Failed to create user" });
+      const message = error.code === "23505" ? "Username already exists" : "Failed to create user";
+      res.status(500).json({ message });
     }
   });
 
