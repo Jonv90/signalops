@@ -126,43 +126,48 @@ export default function Dashboard() {
         </Card>
 
         {/* Health Distribution Chart */}
-        <Card className="shadow-md">
-          <CardHeader>
+        <Card className="shadow-md flex flex-col">
+          <CardHeader className="pb-2">
             <CardTitle>Asset Health Distribution</CardTitle>
             <CardDescription>Current status breakdown</CardDescription>
           </CardHeader>
-          <CardContent className="h-[250px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={healthData}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={60}
-                  outerRadius={80}
-                  paddingAngle={5}
-                  dataKey="value"
-                >
-                  {healthData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} strokeWidth={0} />
-                  ))}
-                </Pie>
-                <Tooltip 
-                  contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                  itemStyle={{ fontWeight: 600 }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
-            <div className="flex justify-center gap-4 mt-2">
-              {healthData.map((entry) => (
-                <div key={entry.name} className="flex items-center text-xs">
-                  <span 
-                    className="w-2 h-2 rounded-full mr-1.5" 
-                    style={{ backgroundColor: entry.color }}
+          <CardContent className="flex-1 flex flex-col min-h-[300px] p-0">
+            <div className="flex-1 min-h-[220px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={healthData}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={60}
+                    outerRadius={80}
+                    paddingAngle={5}
+                    dataKey="value"
+                  >
+                    {healthData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} strokeWidth={0} />
+                    ))}
+                  </Pie>
+                  <Tooltip 
+                    contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+                    itemStyle={{ fontWeight: 600 }}
                   />
-                  {entry.name} ({entry.value})
-                </div>
-              ))}
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="px-4 pb-6 mt-auto">
+              <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+                {healthData.map((entry) => (
+                  <div key={entry.name} className="flex items-center text-xs whitespace-nowrap">
+                    <span 
+                      className="w-2.5 h-2.5 rounded-full mr-2 shrink-0" 
+                      style={{ backgroundColor: entry.color }}
+                    />
+                    <span className="font-medium">{entry.name}</span>
+                    <span className="ml-1 text-muted-foreground">({entry.value})</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -175,7 +180,7 @@ export default function Dashboard() {
           <CardDescription>Locations currently reporting Red status</CardDescription>
         </CardHeader>
         <CardContent>
-          {statusCounts?.Red > 0 ? (
+          {(statusCounts?.Red || 0) > 0 ? (
             <div className="space-y-4">
               {intersections?.filter(i => i.assetHealth === 'Red').map(intersection => (
                 <div key={intersection.id} className="flex items-center justify-between p-3 rounded-lg bg-rose-50 border border-rose-100 dark:bg-rose-900/10 dark:border-rose-900/50">
