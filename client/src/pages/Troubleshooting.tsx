@@ -129,6 +129,17 @@ const troubleshootingSteps = [
       "Check for mismatched programming between controller and MMU."
     ],
     commonFix: "Latching Fault. Repair field wiring shorts or fix channel programming."
+  },
+  {
+    issue: "Card Ajar",
+    symptoms: "PGM CARD AJAR status screen displayed; MMU in fault mode.",
+    steps: [
+      "Check if Program Card is absent or not fully seated.",
+      "Inspect the edge connector for debris or bent pins.",
+      "Ensure the card is properly aligned in the connector.",
+      "Verify that the OUTPUT relay contacts have transferred to Fault position."
+    ],
+    commonFix: "Latching Fault. Reseat the Program Card correctly in the edge connector."
   }
 ];
 
