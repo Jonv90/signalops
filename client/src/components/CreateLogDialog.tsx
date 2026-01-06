@@ -147,9 +147,9 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                     <FormLabel className="flex items-center gap-2"><MapPin className="h-4 w-4" /> Intersection</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value?.toString()}>
                       <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue placeholder="Select" /></SelectTrigger></FormControl>
-                      <SelectContent className="bg-popover border-border shadow-md">
+                      <SelectContent className="bg-white dark:bg-slate-950 border-border shadow-md z-[100] opacity-100">
                         {intersections?.map(i => (
-                          <SelectItem key={i.id} value={i.id.toString()}>
+                          <SelectItem key={i.id} value={i.id.toString()} className="focus:bg-accent focus:text-accent-foreground cursor-pointer">
                             {i.customId ? `[${i.customId}] ` : ""}{i.locationName}
                           </SelectItem>
                         ))}
