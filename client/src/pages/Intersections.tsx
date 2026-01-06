@@ -27,35 +27,18 @@ export default function Intersections() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [newCustomId, setNewCustomId] = useState("");
 
-  const handleStatusChange = async (id: number, newStatus: HealthStatus) => {
+  const handleUpdate = async (id: number, updates: Partial<any>) => {
     try {
-      await updateIntersection.mutateAsync({ id, assetHealth: newStatus });
+      await updateIntersection.mutateAsync({ id, ...updates });
       toast({
-        title: "Status Updated",
-        description: `Intersection status changed to ${newStatus}`,
+        title: "Updated",
+        description: "Intersection details updated successfully",
       });
     } catch (error) {
       toast({
         variant: "destructive",
         title: "Update Failed",
-        description: "Could not update intersection status",
-      });
-    }
-  };
-
-  const handleIdUpdate = async (id: number) => {
-    try {
-      await updateIntersection.mutateAsync({ id, customId: newCustomId });
-      setEditingId(null);
-      toast({
-        title: "ID Updated",
-        description: "Intersection ID has been updated",
-      });
-    } catch (error) {
-      toast({
-        variant: "destructive",
-        title: "Update Failed",
-        description: "Could not update intersection ID",
+        description: "Could not update intersection details",
       });
     }
   };
@@ -122,7 +105,7 @@ export default function Intersections() {
                     {/* Status Changer Dropdown (Hidden until hover for cleaner UI, or always visible) */}
                     <Select 
                       defaultValue={intersection.assetHealth} 
-                      onValueChange={(val) => handleStatusChange(intersection.id, val as HealthStatus)}
+                      onValueChange={(val) => handleUpdate(intersection.id, { assetHealth: val as HealthStatus })}
                     >
                       <SelectTrigger className="w-[100px] h-8 text-xs font-medium border-none shadow-none bg-transparent hover:bg-muted focus:ring-0 px-0 justify-end gap-1">
                          <StatusBadge status={intersection.assetHealth as HealthStatus} />
@@ -139,7 +122,7 @@ export default function Intersections() {
                 <h3 className="text-lg font-bold text-foreground mb-1 line-clamp-1" title={intersection.locationName}>
                   {intersection.locationName}
                 </h3>
-                <div className="flex items-center gap-2 mb-1">
+                <div className="flex items-center gap-2 mb-4">
                   {editingId === intersection.id ? (
                     <div className="flex items-center gap-1 w-full">
                       <Input
@@ -153,7 +136,10 @@ export default function Intersections() {
                       <Button 
                         size="sm" 
                         className="h-7 px-2 text-[10px]" 
-                        onClick={() => handleIdUpdate(intersection.id)}
+                        onClick={() => {
+                          handleUpdate(intersection.id, { customId: newCustomId });
+                          setEditingId(null);
+                        }}
                         disabled={updateIntersection.isPending}
                       >
                         Save
@@ -188,8 +174,45 @@ export default function Intersections() {
                     </div>
                   )}
                 </div>
+
+                <div className="grid grid-cols-2 gap-4 mb-4">
+                  <div className="space-y-1">
+                    <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">Controller</p>
+                    <div className="space-y-1">
+                      <Input 
+                        className="h-7 text-xs bg-muted/50" 
+                        placeholder="Type" 
+                        defaultValue={intersection.controllerType || ""}
+                        onBlur={(e) => handleUpdate(intersection.id, { controllerType: e.target.value })}
+                      />
+                      <Input 
+                        className="h-7 text-xs bg-muted/50 font-mono" 
+                        placeholder="Serial #" 
+                        defaultValue={intersection.controllerSerial || ""}
+                        onBlur={(e) => handleUpdate(intersection.id, { controllerSerial: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">MMU</p>
+                    <div className="space-y-1">
+                      <Input 
+                        className="h-7 text-xs bg-muted/50" 
+                        placeholder="Type" 
+                        defaultValue={intersection.mmuType || ""}
+                        onBlur={(e) => handleUpdate(intersection.id, { mmuType: e.target.value })}
+                      />
+                      <Input 
+                        className="h-7 text-xs bg-muted/50 font-mono" 
+                        placeholder="Serial #" 
+                        defaultValue={intersection.mmuSerial || ""}
+                        onBlur={(e) => handleUpdate(intersection.id, { mmuSerial: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                </div>
                 
-                <div className="mt-4 pt-4 border-t border-border flex justify-between items-center text-sm">
+                <div className="pt-4 border-t border-border flex justify-between items-center text-sm">
                   <span className="text-muted-foreground">Asset Health</span>
                   <div className="w-24 h-1.5 rounded-full bg-muted overflow-hidden">
                     <div 

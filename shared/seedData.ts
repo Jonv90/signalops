@@ -3,8 +3,8 @@ import { intersections } from "./schema";
 import { sql } from "drizzle-orm";
 
 export const initialIntersections = [
-  { customId: "27/28", locationName: "19th St. & Hell On Wheels/Old Ironsides", assetHealth: "Green" },
-  { customId: "19", locationName: "62nd St. & 58th St. & Santa Fe Ave.", assetHealth: "Green" },
+  { customId: "27/28", locationName: "19th St. & Hell On Wheels/Old Ironsides", assetHealth: "Green", controllerType: "Cobalt", controllerSerial: "SN-2728", mmuType: "EDI 16L", mmuSerial: "MMU-2728" },
+  { customId: "19", locationName: "62nd St. & 58th St. & Santa Fe Ave.", assetHealth: "Green", controllerType: "Cobalt", controllerSerial: "SN-1900", mmuType: "EDI 16L", mmuSerial: "MMU-1900" },
   { customId: "37/38", locationName: "72ND & Hell on Wheels/Old Ironsides", assetHealth: "Green" },
   { customId: "53", locationName: "72nd St. & Warehouse Ave.", assetHealth: "Green" },
   { customId: "49", locationName: "761st Tank Battalion Ave. & 24th St.", assetHealth: "Green" },
@@ -78,6 +78,10 @@ export async function seedIntersections() {
       customId: intersection.customId,
       locationName: intersection.locationName,
       assetHealth: intersection.assetHealth as any,
+      controllerType: (intersection as any).controllerType,
+      controllerSerial: (intersection as any).controllerSerial,
+      mmuType: (intersection as any).mmuType,
+      mmuSerial: (intersection as any).mmuSerial,
     });
   }
 }

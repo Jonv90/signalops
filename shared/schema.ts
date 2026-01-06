@@ -8,6 +8,10 @@ export const intersections = pgTable("intersections", {
   customId: text("custom_id").unique(), // User-provided ID
   locationName: text("location_name").notNull(),
   assetHealth: text("asset_health", { enum: ["Green", "Yellow", "Red"] }).notNull().default("Green"),
+  controllerType: text("controller_type"),
+  controllerSerial: text("controller_serial"),
+  mmuType: text("mmu_type"),
+  mmuSerial: text("mmu_serial"),
 });
 
 export const fieldLogs = pgTable("field_logs", {
