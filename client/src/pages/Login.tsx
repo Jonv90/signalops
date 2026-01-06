@@ -26,8 +26,13 @@ export default function Login() {
       });
 
       if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.message || "Login failed");
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.includes("application/json")) {
+          const data = await response.json();
+          throw new Error(data.message || "Login failed");
+        } else {
+          throw new Error("Server error. Please try again.");
+        }
       }
 
       await queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
