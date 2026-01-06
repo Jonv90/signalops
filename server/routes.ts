@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 import OpenAI from "openai";
+import { isAuthenticated, requireTechOrAdmin, requireAdmin } from "./replit_integrations/auth";
 
 // Initialize OpenAI client - Replit handles the API key automatically via the integration
 const openai = new OpenAI({ 
@@ -17,19 +18,19 @@ export async function registerRoutes(
 ): Promise<Server> {
 
   // --- Intersections ---
-  app.get(api.intersections.list.path, async (req, res) => {
+  app.get(api.intersections.list.path, isAuthenticated, async (req, res) => {
     const results = await storage.getIntersections();
     res.json(results);
   });
 
-  app.get(api.intersections.get.path, async (req, res) => {
+  app.get(api.intersections.get.path, isAuthenticated, async (req, res) => {
     const id = Number(req.params.id);
     const result = await storage.getIntersection(id);
     if (!result) return res.status(404).json({ message: "Intersection not found" });
     res.json(result);
   });
 
-  app.patch(api.intersections.update.path, async (req, res) => {
+  app.patch(api.intersections.update.path, ...requireAdmin, async (req, res) => {
     const id = Number(req.params.id);
     try {
       const input = api.intersections.update.input.parse(req.body);
@@ -41,13 +42,13 @@ export async function registerRoutes(
   });
 
   // --- Logs ---
-  app.get(api.logs.list.path, async (req, res) => {
+  app.get(api.logs.list.path, isAuthenticated, async (req, res) => {
     const intersectionId = req.query.intersectionId ? Number(req.query.intersectionId) : undefined;
     const results = await storage.getLogs(intersectionId);
     res.json(results);
   });
 
-  app.post(api.logs.create.path, async (req, res) => {
+  app.post(api.logs.create.path, ...requireTechOrAdmin, async (req, res) => {
     try {
       const input = api.logs.create.input.parse(req.body);
       const result = await storage.createLog(input);
@@ -60,14 +61,14 @@ export async function registerRoutes(
     }
   });
 
-  app.delete(api.logs.delete.path, async (req, res) => {
+  app.delete(api.logs.delete.path, ...requireAdmin, async (req, res) => {
     const id = Number(req.params.id);
     await storage.deleteLog(id);
     res.status(204).end();
   });
 
   // --- AI Assistant ---
-  app.post(api.ai.diagnose.path, async (req, res) => {
+  app.post(api.ai.diagnose.path, ...requireTechOrAdmin, async (req, res) => {
     try {
       const { errorCode, context } = api.ai.diagnose.input.parse(req.body);
 
@@ -126,43 +127,10 @@ export async function registerRoutes(
   });
 
   // --- Trends ---
-  app.get(api.trends.mostLogs.path, async (req, res) => {
+  app.get(api.trends.mostLogs.path, isAuthenticated, async (req, res) => {
     const result = await storage.getIntersectionWithMostLogs(30);
     res.json(result);
   });
 
-  // Seed Data
-  await seedDatabase();
-
   return httpServer;
-}
-
-async function seedDatabase() {
-  const intersections = await storage.getIntersections();
-  if (intersections.length === 0) {
-    console.log("Seeding intersections...");
-    // Create 63 intersections
-    for (let i = 1; i <= 63; i++) {
-      await storage.createIntersection({
-        locationName: `Intersection ${i} - Main St & ${i}th Ave`,
-        assetHealth: Math.random() > 0.8 ? (Math.random() > 0.5 ? "Yellow" : "Red") : "Green",
-      });
-    }
-
-    // Create some logs
-    const allIntersections = await storage.getIntersections();
-    const errors = ["MMU Flash", "Red Fail", "Detector Fault", "Bulb Out"];
-    const actions = ["Reset MMU", "Replaced Load Switch", "Retuned Detector", "Replaced Bulb"];
-    
-    for (let i = 0; i < 20; i++) {
-      const randInt = allIntersections[Math.floor(Math.random() * allIntersections.length)];
-      await storage.createLog({
-        intersectionId: randInt.id,
-        errorCode: errors[Math.floor(Math.random() * errors.length)],
-        fixAction: actions[Math.floor(Math.random() * actions.length)],
-        date: new Date(Date.now() - Math.floor(Math.random() * 30 * 24 * 60 * 60 * 1000)), // Random date in last 30 days
-      });
-    }
-    console.log("Seeding complete.");
-  }
 }

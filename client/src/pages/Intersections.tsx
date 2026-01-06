@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
+import { useAuthContext } from "@/contexts/AuthContext";
 
 type HealthStatus = "Green" | "Yellow" | "Red";
 
@@ -21,6 +22,7 @@ export default function Intersections() {
   const { data: intersections, isLoading } = useIntersections();
   const updateIntersection = useUpdateIntersection();
   const { toast } = useToast();
+  const { isAdmin } = useAuthContext();
   
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -102,20 +104,23 @@ export default function Intersections() {
                     <MapPin className="h-6 w-6" />
                   </div>
                   <div className="flex gap-2">
-                    {/* Status Changer Dropdown (Hidden until hover for cleaner UI, or always visible) */}
-                    <Select 
-                      defaultValue={intersection.assetHealth} 
-                      onValueChange={(val) => handleUpdate(intersection.id, { assetHealth: val as HealthStatus })}
-                    >
-                      <SelectTrigger className="w-[100px] h-8 text-xs font-medium border-none shadow-none bg-transparent hover:bg-muted focus:ring-0 px-0 justify-end gap-1">
-                         <StatusBadge status={intersection.assetHealth as HealthStatus} />
-                      </SelectTrigger>
-                      <SelectContent align="end">
-                        <SelectItem value="Green">Green</SelectItem>
-                        <SelectItem value="Yellow">Yellow</SelectItem>
-                        <SelectItem value="Red">Red</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    {isAdmin ? (
+                      <Select 
+                        defaultValue={intersection.assetHealth} 
+                        onValueChange={(val) => handleUpdate(intersection.id, { assetHealth: val as HealthStatus })}
+                      >
+                        <SelectTrigger className="w-[100px] h-8 text-xs font-medium border-none shadow-none bg-transparent hover:bg-muted focus:ring-0 px-0 justify-end gap-1" data-testid={`select-status-${intersection.id}`}>
+                           <StatusBadge status={intersection.assetHealth as HealthStatus} />
+                        </SelectTrigger>
+                        <SelectContent align="end">
+                          <SelectItem value="Green">Green</SelectItem>
+                          <SelectItem value="Yellow">Yellow</SelectItem>
+                          <SelectItem value="Red">Red</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    ) : (
+                      <StatusBadge status={intersection.assetHealth as HealthStatus} />
+                    )}
                   </div>
                 </div>
                 
@@ -123,7 +128,7 @@ export default function Intersections() {
                   {intersection.locationName}
                 </h3>
                 <div className="flex items-center gap-2 mb-4">
-                  {editingId === intersection.id ? (
+                  {isAdmin && editingId === intersection.id ? (
                     <div className="flex items-center gap-1 w-full">
                       <Input
                         size={1}
@@ -132,6 +137,7 @@ export default function Intersections() {
                         onChange={(e) => setNewCustomId(e.target.value)}
                         placeholder="New ID"
                         autoFocus
+                        data-testid={`input-custom-id-${intersection.id}`}
                       />
                       <Button 
                         size="sm" 
@@ -141,6 +147,7 @@ export default function Intersections() {
                           setEditingId(null);
                         }}
                         disabled={updateIntersection.isPending}
+                        data-testid={`button-save-custom-id-${intersection.id}`}
                       >
                         Save
                       </Button>
@@ -149,11 +156,12 @@ export default function Intersections() {
                         size="sm" 
                         className="h-7 px-2 text-[10px]" 
                         onClick={() => setEditingId(null)}
+                        data-testid={`button-cancel-custom-id-${intersection.id}`}
                       >
                         Cancel
                       </Button>
                     </div>
-                  ) : (
+                  ) : isAdmin ? (
                     <div 
                       className="group/id flex items-center gap-2 cursor-pointer"
                       onClick={() => {
@@ -172,6 +180,10 @@ export default function Intersections() {
                         <Search className="h-3 w-3" />
                       </Button>
                     </div>
+                  ) : (
+                    <p className="text-xs text-muted-foreground font-mono">
+                      ID: {intersection.customId || "None"}
+                    </p>
                   )}
                 </div>
 
@@ -179,35 +191,57 @@ export default function Intersections() {
                   <div className="space-y-1">
                     <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">Controller</p>
                     <div className="space-y-1">
-                      <Input 
-                        className="h-7 text-xs bg-muted/50" 
-                        placeholder="Type" 
-                        defaultValue={intersection.controllerType || ""}
-                        onBlur={(e) => handleUpdate(intersection.id, { controllerType: e.target.value })}
-                      />
-                      <Input 
-                        className="h-7 text-xs bg-muted/50 font-mono" 
-                        placeholder="Serial #" 
-                        defaultValue={intersection.controllerSerial || ""}
-                        onBlur={(e) => handleUpdate(intersection.id, { controllerSerial: e.target.value })}
-                      />
+                      {isAdmin ? (
+                        <>
+                          <Input 
+                            className="h-7 text-xs bg-muted/50" 
+                            placeholder="Type" 
+                            defaultValue={intersection.controllerType || ""}
+                            onBlur={(e) => handleUpdate(intersection.id, { controllerType: e.target.value })}
+                            data-testid={`input-controller-type-${intersection.id}`}
+                          />
+                          <Input 
+                            className="h-7 text-xs bg-muted/50 font-mono" 
+                            placeholder="Serial #" 
+                            defaultValue={intersection.controllerSerial || ""}
+                            onBlur={(e) => handleUpdate(intersection.id, { controllerSerial: e.target.value })}
+                            data-testid={`input-controller-serial-${intersection.id}`}
+                          />
+                        </>
+                      ) : (
+                        <>
+                          <p className="text-xs">{intersection.controllerType || "N/A"}</p>
+                          <p className="text-xs font-mono text-muted-foreground">{intersection.controllerSerial || "N/A"}</p>
+                        </>
+                      )}
                     </div>
                   </div>
                   <div className="space-y-1">
                     <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">MMU</p>
                     <div className="space-y-1">
-                      <Input 
-                        className="h-7 text-xs bg-muted/50" 
-                        placeholder="Type" 
-                        defaultValue={intersection.mmuType || ""}
-                        onBlur={(e) => handleUpdate(intersection.id, { mmuType: e.target.value })}
-                      />
-                      <Input 
-                        className="h-7 text-xs bg-muted/50 font-mono" 
-                        placeholder="Serial #" 
-                        defaultValue={intersection.mmuSerial || ""}
-                        onBlur={(e) => handleUpdate(intersection.id, { mmuSerial: e.target.value })}
-                      />
+                      {isAdmin ? (
+                        <>
+                          <Input 
+                            className="h-7 text-xs bg-muted/50" 
+                            placeholder="Type" 
+                            defaultValue={intersection.mmuType || ""}
+                            onBlur={(e) => handleUpdate(intersection.id, { mmuType: e.target.value })}
+                            data-testid={`input-mmu-type-${intersection.id}`}
+                          />
+                          <Input 
+                            className="h-7 text-xs bg-muted/50 font-mono" 
+                            placeholder="Serial #" 
+                            defaultValue={intersection.mmuSerial || ""}
+                            onBlur={(e) => handleUpdate(intersection.id, { mmuSerial: e.target.value })}
+                            data-testid={`input-mmu-serial-${intersection.id}`}
+                          />
+                        </>
+                      ) : (
+                        <>
+                          <p className="text-xs">{intersection.mmuType || "N/A"}</p>
+                          <p className="text-xs font-mono text-muted-foreground">{intersection.mmuSerial || "N/A"}</p>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>

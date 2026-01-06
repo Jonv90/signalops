@@ -8,7 +8,11 @@ import Dashboard from "@/pages/Dashboard";
 import Intersections from "@/pages/Intersections";
 import Logs from "@/pages/Logs";
 import Troubleshooting from "@/pages/Troubleshooting";
+import AdminUsers from "@/pages/AdminUsers";
+import Landing from "@/pages/Landing";
 import NotFound from "@/pages/not-found";
+import { AuthProvider, useAuthContext } from "@/contexts/AuthContext";
+import { Loader2 } from "lucide-react";
 
 function Router() {
   return (
@@ -17,8 +21,37 @@ function Router() {
       <Route path="/intersections" component={Intersections} />
       <Route path="/logs" component={Logs} />
       <Route path="/troubleshooting" component={Troubleshooting} />
+      <Route path="/admin/users" component={AdminUsers} />
       <Route component={NotFound} />
     </Switch>
+  );
+}
+
+function AuthenticatedApp() {
+  const { isLoading, isAuthenticated } = useAuthContext();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <Landing />;
+  }
+
+  return (
+    <div className="flex h-screen w-full bg-background overflow-hidden font-body relative">
+      <Sidebar />
+      <main className="flex-1 overflow-y-auto w-full">
+        <div className="container mx-auto max-w-7xl p-4 md:p-8 pb-20">
+          <Router />
+        </div>
+      </main>
+      <Toaster />
+    </div>
   );
 }
 
@@ -26,15 +59,10 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <div className="flex h-screen w-full bg-background overflow-hidden font-body relative">
-          <Sidebar />
-          <main className="flex-1 overflow-y-auto w-full">
-            <div className="container mx-auto max-w-7xl p-4 md:p-8 pb-20">
-              <Router />
-            </div>
-          </main>
-          <Toaster />
-        </div>
+        <AuthProvider>
+          <AuthenticatedApp />
+        </AuthProvider>
+        <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
   );

@@ -61,3 +61,6 @@ export type Intersection = typeof intersections.$inferSelect;
 export type InsertIntersection = z.infer<typeof insertIntersectionSchema>;
 export type FieldLog = typeof fieldLogs.$inferSelect;
 export type InsertFieldLog = z.infer<typeof insertFieldLogSchema>;
+
+// Export auth models
+export * from "./models/auth";

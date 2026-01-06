@@ -7,11 +7,13 @@ import { format } from "date-fns";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
+import { useAuthContext } from "@/contexts/AuthContext";
 
 export default function Logs() {
   const { data: logs, isLoading } = useLogs();
   const deleteLog = useDeleteLog();
   const { toast } = useToast();
+  const { canCreate, isAdmin } = useAuthContext();
 
   const handleDelete = async (id: number) => {
     if (!confirm("Are you sure you want to delete this log?")) return;
@@ -39,12 +41,14 @@ export default function Logs() {
           <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">Field Logs</h1>
           <p className="text-sm md:text-base text-muted-foreground mt-1">Maintenance history and detailed reports</p>
         </div>
-        <CreateLogDialog>
-          <Button size="lg" className="w-full sm:w-auto shadow-lg hover:shadow-primary/25 transition-all">
-            <Plus className="mr-2 h-5 w-5" />
-            Add New Log
-          </Button>
-        </CreateLogDialog>
+        {canCreate && (
+          <CreateLogDialog>
+            <Button size="lg" className="w-full sm:w-auto shadow-lg hover:shadow-primary/25 transition-all" data-testid="button-add-log">
+              <Plus className="mr-2 h-5 w-5" />
+              Add New Log
+            </Button>
+          </CreateLogDialog>
+        )}
       </div>
 
       <div className="space-y-6">
@@ -54,10 +58,14 @@ export default function Logs() {
               <Wrench className="h-8 w-8 text-muted-foreground" />
             </div>
             <h3 className="text-lg font-medium text-foreground">No logs found</h3>
-            <p className="text-muted-foreground mb-6">Start by creating your first maintenance log.</p>
-            <CreateLogDialog>
-              <Button variant="outline">Create Log</Button>
-            </CreateLogDialog>
+            <p className="text-muted-foreground mb-6">
+              {canCreate ? "Start by creating your first maintenance log." : "No maintenance logs have been recorded yet."}
+            </p>
+            {canCreate && (
+              <CreateLogDialog>
+                <Button variant="outline" data-testid="button-create-first-log">Create Log</Button>
+              </CreateLogDialog>
+            )}
           </div>
         ) : (
           logs?.map((log) => (
@@ -68,9 +76,11 @@ export default function Logs() {
                   <span className="flex items-center shrink-0"><User className="mr-1.5 h-4 w-4" /> {log.technician}</span>
                   <span className="flex items-center shrink-0"><Thermometer className="mr-1.5 h-4 w-4" /> {log.weather}</span>
                 </div>
-                <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive h-8 w-8" onClick={() => handleDelete(log.id)}>
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+                {isAdmin && (
+                  <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive h-8 w-8" onClick={() => handleDelete(log.id)} data-testid={`button-delete-log-${log.id}`}>
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                )}
               </div>
               <CardContent className="p-6 space-y-6">
                 <div className="flex flex-col md:flex-row justify-between gap-6">
