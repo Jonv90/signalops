@@ -69,17 +69,24 @@ export const initialIntersections = [
 ];
 
 export async function seedIntersections() {
-  const existingCount = await db.select({ count: sql`count(*)` }).from(intersections);
+  const existingIntersections = await db.select().from(intersections);
   
-  // Check if we have the "Intersection 1" placeholder
-  const placeholder = await db.select().from(intersections).where(sql`location_name = 'Intersection 1 - Main St. & 7th Ave'`).limit(1);
+  // Check if we have placeholder data
+  const hasPlaceholders = existingIntersections.some(i => 
+    i.locationName.includes("Main St &") || 
+    i.locationName.includes("Main St.") ||
+    i.customId === "None" ||
+    !i.customId
+  );
 
-  if (Number(existingCount[0].count) > 0 && placeholder.length === 0) return;
+  if (existingIntersections.length > 0 && !hasPlaceholders) return;
 
   console.log("Seeding initial intersections...");
-  // Clear placeholders if they exist
-  if (placeholder.length > 0) {
-    await db.delete(intersections).where(sql`location_name = 'Intersection 1 - Main St. & 7th Ave'`);
+  
+  // If we have placeholders or an empty DB, clear and re-seed
+  if (existingIntersections.length > 0) {
+    console.log("Cleaning up placeholder intersections...");
+    await db.delete(intersections);
   }
 
   for (const intersection of initialIntersections) {
