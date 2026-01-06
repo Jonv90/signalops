@@ -4,77 +4,55 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const troubleshootingSteps = [
   {
-    issue: "MMU Flash (Conflict Monitor)",
-    symptoms: "Signals are flashing yellow or all-red unexpectedly.",
+    issue: "AC Power Failure",
+    symptoms: "MMU monitoring line voltage; transfers to fault if <89VAC for 500ms.",
     steps: [
-      "Check the MMU display for specific fault codes (e.g., conflict, dual indication).",
-      "Inspect load switches for any stuck or failed indicators.",
-      "Verify that the program card is seated correctly.",
-      "Check for loose wiring in the backplane or terminal blocks.",
-      "Check 24V DC monitor status; ensure power supply is within range (22-26V).",
-      "Look for moisture or ants in the cabinet that could cause low-resistance paths."
+      "Continuously monitor AC line voltage for adequacy.",
+      "Check if AC Line input is ON (voltage >98VAC).",
+      "Check if AC Line input is OFF (voltage <89VAC).",
+      "Verify MMU response (fault condition if OFF for 500ms+).",
+      "Note: 3VAC hysteresis prevents cycling near 89VAC threshold.",
+      "Status: This is not a latching fault."
     ],
-    commonFix: "Reset MMU or replace faulty load switch. Check power supply if 24V error persists."
+    commonFix: "Restore stable AC voltage above 98VAC; ensure no brownout conditions."
   },
   {
-    issue: "Controller 'No Communications'",
-    symptoms: "Controller is running but central system cannot see it.",
+    issue: "Conflict",
+    symptoms: "Two or more incompatible channels active (>25VAC) for 450ms+.",
     steps: [
-      "Verify IP address settings in the controller's Network menu.",
-      "Check fiber or radio link lights on the modem/transceiver.",
-      "Inspect RJ45 connections for corrosion or loose pins.",
-      "Reboot the network switch or PoE injector.",
-      "Check if the cabinet UPS has dropped power to the comms equipment."
+      "Check for burned out bulbs or failed LED modules.",
+      "Inspect field wires for shorts or insulation damage.",
+      "Verify Programming Card is programmed and seated correctly.",
+      "Test Load Switch for faults or stuck indicators.",
+      "Review controller ring sequence for compatibility errors.",
+      "Inspect MMU or BIU for hardware failure."
     ],
-    commonFix: "Reseat cables or power cycle communications equipment."
-  },
-  {
-    issue: "Preemption Not Clearing",
-    symptoms: "Intersection stays on green/red for one direction indefinitely.",
-    steps: [
-      "Check the preemption card for active calls (LEDs).",
-      "Inspect optical detectors for dirt, snow, or bird nests.",
-      "Verify detector wiring at the terminal strip.",
-      "Check controller 'Special Functions' menu for stuck inputs.",
-      "Ensure the emergency vehicle isn't parked nearby with a 'hot' emitter."
-    ],
-    commonFix: "Clean detector lens or replace faulty discriminator card."
+    commonFix: "Latching Fault. Replace faulty bulbs, load switches, or BIU/MMU."
   },
   {
     issue: "Red Fail",
-    symptoms: "Signal head is dark or missing a red indication.",
+    symptoms: "Absence of voltage on all inputs of a channel for 1000ms+.",
     steps: [
-      "Verify power at the signal head with a voltmeter.",
-      "Check the load switch for the corresponding channel.",
-      "Inspect the LED module for visible damage or failure.",
-      "Check field wire connections in the cabinet.",
-      "Verify 'Red Enable' jumpers are properly installed on the MMU backplane."
+      "Check Red Enable input status (>89VAC enabled, <70VAC disabled).",
+      "Inspect flash transfer relays for proper operation.",
+      "Verify jumpers are present in all unused load switch slots.",
+      "Check for bad load switches or improper flash wiring.",
+      "Inspect K1 relay tap status (ensure not in bypass/24V).",
+      "Note: Loss of load usually causes Conflict/Dual Indication, not Red Fail."
     ],
-    commonFix: "Replace LED module or load switch."
+    commonFix: "Latching Fault. Replace LED module, load switch, or faulty flash relay."
   },
   {
-    issue: "Detector Fault",
-    symptoms: "Constant call on a phase or no calls being placed.",
+    issue: "Min Yellow Clearance Fail",
+    symptoms: "Yellow change interval detected at less than 2.7 +/- 0.1 seconds.",
     steps: [
-      "Check the loop amplifier display for 'Open' or 'Short' indications.",
-      "Inspect the loop lead-in at the pull box for damage.",
-      "Verify loop resistance and insulation with a megohmmeter if possible.",
-      "Try retuning the detector amplifier.",
-      "Check for pavement failure or utility cuts through the loop wires."
+      "Verify Red Enable input is active (required for monitoring).",
+      "Check for neutral wiring issues or loose connections.",
+      "Review controller programming (ensure yellows are >= 3.0s).",
+      "Check for SDLC communication errors.",
+      "Inspect Controller, MMU, or BIU for logic faults."
     ],
-    commonFix: "Retune amplifier or repair damaged loop lead-in."
-  },
-  {
-    issue: "Communication Loss",
-    symptoms: "Intersection is offline in the management system.",
-    steps: [
-      "Check the radio or modem for power and signal strength LEDs.",
-      "Verify network cables (Cat5e/Cat6) are securely plugged in.",
-      "Restart the communication device.",
-      "Ping the device from the central office to check connectivity.",
-      "Ensure antenna is aligned correctly if using wireless links."
-    ],
-    commonFix: "Restart modem or replace faulty network cable."
+    commonFix: "Latching Fault. Fix controller timing settings or repair BIU/SDLC link."
   }
 ];
 
