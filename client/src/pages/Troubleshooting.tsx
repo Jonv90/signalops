@@ -91,6 +91,31 @@ const troubleshootingSteps = [
       "Ensure Program Card is populated."
     ],
     commonFix: "Non-latching (unless jumpered). Fix (115) terminal or replace controller/MMU."
+  },
+  {
+    issue: "Dual Indication",
+    symptoms: "Simultaneous incompatible inputs (e.g., Green+Yellow) on one channel.",
+    steps: [
+      "Detects Walk + Red, Walk + Yellow, or Green + Yellow/Red.",
+      "Check for bad load switches or stuck relays.",
+      "Inspect field wiring for short circuits between phases.",
+      "Verify load status (Open loads can trigger false indications).",
+      "Inspect Controller/BIU output circuits for failure."
+    ],
+    commonFix: "Latching Fault. Replace load switch or repair field short."
+  },
+  {
+    issue: "TS-2 Diag Flash & No Exit",
+    symptoms: "Internal TS-2 logic failure or repetitive SDLC frame faults.",
+    steps: [
+      "DIAG FLASH: Non-critical but latches until fixed/reprogrammed.",
+      "NO EXIT: Critical; requires power recycle after 3 faults in 24 hours.",
+      "FRAME FAULTS 128-131: Related to the MMU.",
+      "FRAME FAULTS 138-141: Related to T&F BIUs.",
+      "FRAME FAULTS 148-155: Related to Detector Racks or Camera Processors.",
+      "Check SDLC cables, BIU failure, or overlapping overlaps."
+    ],
+    commonFix: "Latching Fault. Check SDLC integrity or recycle power (for No Exit)."
   }
 ];
 
