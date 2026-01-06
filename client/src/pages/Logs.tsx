@@ -47,7 +47,7 @@ export default function Logs() {
                   <div className="flex-1 space-y-3">
                     <div className="flex items-center gap-3">
                       <Badge variant="outline" className="px-2.5 py-0.5 rounded-full border-primary/20 bg-primary/5 text-primary">
-                        ID: {log.id}
+                        ID: {log.intersection?.customId || log.intersectionId}
                       </Badge>
                       <span className="flex items-center text-sm text-muted-foreground">
                         <Calendar className="mr-1.5 h-4 w-4" />

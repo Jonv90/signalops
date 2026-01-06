@@ -135,7 +135,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                             key={intersection.id} 
                             value={intersection.id.toString()}
                           >
-                            {intersection.locationName}
+                            {intersection.customId ? `[ID: ${intersection.customId}] ` : ""}{intersection.locationName}
                           </SelectItem>
                         ))}
                       </SelectContent>
