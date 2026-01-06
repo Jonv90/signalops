@@ -128,7 +128,12 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                   <FormItem>
                     <FormLabel className="flex items-center gap-2"><Info className="h-4 w-4" /> Date/Time</FormLabel>
                     <FormControl>
-                      <Input type="datetime-local" className="bg-background border-border/60 shadow-sm" {...field} value={field.value ? new Date(field.value).toISOString().slice(0, 16) : ''} />
+                      <Input 
+                        type="datetime-local" 
+                        className="bg-background border-border/60 shadow-sm [color-scheme:light] dark:[color-scheme:dark]" 
+                        {...field} 
+                        value={field.value ? new Date(new Date(field.value).getTime() - new Date(field.value).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ''} 
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
