@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -10,6 +10,7 @@ import Logs from "@/pages/Logs";
 import Troubleshooting from "@/pages/Troubleshooting";
 import AdminUsers from "@/pages/AdminUsers";
 import Landing from "@/pages/Landing";
+import Login from "@/pages/Login";
 import NotFound from "@/pages/not-found";
 import { AuthProvider, useAuthContext } from "@/contexts/AuthContext";
 import { Loader2 } from "lucide-react";
@@ -29,6 +30,7 @@ function Router() {
 
 function AuthenticatedApp() {
   const { isLoading, isAuthenticated } = useAuthContext();
+  const [location] = useLocation();
 
   if (isLoading) {
     return (
@@ -36,6 +38,10 @@ function AuthenticatedApp() {
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
+  }
+
+  if (location === "/login") {
+    return <Login />;
   }
 
   if (!isAuthenticated) {

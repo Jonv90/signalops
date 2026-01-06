@@ -55,7 +55,7 @@ export default function Landing() {
 
         <Button 
           size="lg" 
-          onClick={() => window.location.href = "/api/login"}
+          onClick={() => window.location.href = "/login"}
           data-testid="button-login"
         >
           Sign In to Continue
