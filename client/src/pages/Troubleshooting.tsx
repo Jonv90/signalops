@@ -53,6 +53,44 @@ const troubleshootingSteps = [
       "Inspect Controller, MMU, or BIU for logic faults."
     ],
     commonFix: "Latching Fault. Fix controller timing settings or repair BIU/SDLC link."
+  },
+  {
+    issue: "Min Yellow & Red Clearance Fail",
+    symptoms: "Yellow + Red clearance interval less than 2.7 +/- 0.1 seconds.",
+    steps: [
+      "Provides protection for pedestrian channels or channels with no yellow.",
+      "Check pedestrian channel settings (Check your PEDS).",
+      "Review controller programming for short intervals.",
+      "Inspect Controller, MMU, or BIU for logic hardware faults.",
+      "Verify SDLC link integrity."
+    ],
+    commonFix: "Latching Fault. Adjust pedestrian/clearance timing or replace faulty unit."
+  },
+  {
+    issue: "Port 1 Fail",
+    symptoms: "Type 0 frame not received from controller for 300ms.",
+    steps: [
+      "Verify Port 1 is enabled (disabled in Type 12 operation).",
+      "Check for latching fault (occurs after 3rd time in 24 hours).",
+      "Inspect SDLC cable and termination resistors.",
+      "Check for EMI / RFI or grounding issues in the cabinet.",
+      "Inspect Controller, MMU, or BIUs for communication faults."
+    ],
+    commonFix: "Latching Fault (3x/24hr). Replace SDLC cable or fix grounding/EMI issues."
+  },
+  {
+    issue: "Controller Voltage Monitor (CVM)",
+    symptoms: "Controller unit indicates internal problem; forcing MMU to flash.",
+    steps: [
+      "Normally True (Low); Floats False (High) when fault occurs.",
+      "Startup: Should show 24V DC on (115) terminal.",
+      "Running: Should show 0V DC on (115) terminal.",
+      "Check for Time-of-Day 'Hard' Flash (CVM Flash).",
+      "Inspect MMU, CVM output circuit, or loose (115) terminal connection.",
+      "Verify SDLC cable and check for Surge/Power event damage.",
+      "Ensure Program Card is populated."
+    ],
+    commonFix: "Non-latching (unless jumpered). Fix (115) terminal or replace controller/MMU."
   }
 ];
 
