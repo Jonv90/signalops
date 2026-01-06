@@ -49,7 +49,8 @@ export function useDeleteLog() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (id: number) => {
-      const res = await fetch(api.logs.delete.path.replace(":id", id.toString()), {
+      const path = api.logs.delete.path.replace(":id", id.toString());
+      const res = await fetch(path, {
         method: api.logs.delete.method,
       });
       if (!res.ok) throw new Error("Failed to delete log");
