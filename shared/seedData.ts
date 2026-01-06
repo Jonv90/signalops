@@ -76,7 +76,8 @@ export async function seedIntersections() {
     i.locationName.includes("Main St &") || 
     i.locationName.includes("Main St.") ||
     i.customId === "None" ||
-    !i.customId
+    !i.customId ||
+    (!i.controllerType && !i.mmuType && !i.controllerSerial && !i.mmuSerial) // Check if all hardware info is missing
   );
 
   if (existingIntersections.length > 0 && !hasPlaceholders) return;
