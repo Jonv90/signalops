@@ -179,12 +179,12 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                       <FormLabel>Arrival Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
-                        <SelectContent className="bg-popover border-border shadow-md">
-                          <SelectItem value="Flash">Flash</SelectItem>
-                          <SelectItem value="Dark">Dark</SelectItem>
-                          <SelectItem value="Normal">Normal</SelectItem>
-                          <SelectItem value="Reported Error">Reported Error</SelectItem>
-                        </SelectContent>
+                      <SelectContent className="bg-popover border-border shadow-md z-[100]">
+                        <SelectItem value="Flash" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Flash</SelectItem>
+                        <SelectItem value="Dark" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Dark</SelectItem>
+                        <SelectItem value="Normal" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Normal</SelectItem>
+                        <SelectItem value="Reported Error" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Reported Error</SelectItem>
+                      </SelectContent>
                       </Select>
                     </FormItem>
                   )}
@@ -197,13 +197,13 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                       <FormLabel className="flex items-center gap-2"><Thermometer className="h-4 w-4" /> Weather</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
-                        <SelectContent className="bg-popover border-border shadow-md">
-                          <SelectItem value="Dry">Dry</SelectItem>
-                          <SelectItem value="Rain">Rain</SelectItem>
-                          <SelectItem value="Snow">Snow</SelectItem>
-                          <SelectItem value="High Heat">High Heat</SelectItem>
-                          <SelectItem value="Construction Nearby">Construction Nearby</SelectItem>
-                        </SelectContent>
+                      <SelectContent className="bg-popover border-border shadow-md z-[100]">
+                        <SelectItem value="Dry" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Dry</SelectItem>
+                        <SelectItem value="Rain" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Rain</SelectItem>
+                        <SelectItem value="Snow" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Snow</SelectItem>
+                        <SelectItem value="High Heat" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">High Heat</SelectItem>
+                        <SelectItem value="Construction Nearby" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Construction Nearby</SelectItem>
+                      </SelectContent>
                       </Select>
                     </FormItem>
                   )}
@@ -233,12 +233,12 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                       <FormLabel>MMU/CMU Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
-                        <SelectContent className="bg-popover border-border shadow-md">
-                          <SelectItem value="Clear">Clear</SelectItem>
-                          <SelectItem value="Conflict">Conflict</SelectItem>
-                          <SelectItem value="Red Fail">Red Fail</SelectItem>
-                          <SelectItem value="Dual Indication">Dual Indication</SelectItem>
-                          <SelectItem value="24V">24V</SelectItem>
+                        <SelectContent className="bg-popover border-border shadow-md z-[100]">
+                          <SelectItem value="Clear" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Clear</SelectItem>
+                          <SelectItem value="Conflict" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Conflict</SelectItem>
+                          <SelectItem value="Red Fail" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Red Fail</SelectItem>
+                          <SelectItem value="Dual Indication" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Dual Indication</SelectItem>
+                          <SelectItem value="24V" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">24V</SelectItem>
                         </SelectContent>
                       </Select>
                     </FormItem>
@@ -286,13 +286,13 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                       <FormLabel className="flex items-center gap-2"><Wrench className="h-4 w-4" /> Component Replaced</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
-                        <SelectContent className="bg-popover border-border shadow-md">
-                          <SelectItem value="Load Switch">Load Switch</SelectItem>
-                          <SelectItem value="MMU">MMU</SelectItem>
-                          <SelectItem value="Controller">Controller</SelectItem>
-                          <SelectItem value="Power Supply">Power Supply</SelectItem>
-                          <SelectItem value="Bulb">Bulb</SelectItem>
-                          <SelectItem value="None">None</SelectItem>
+                        <SelectContent className="bg-popover border-border shadow-md z-[100]">
+                          <SelectItem value="Load Switch" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Load Switch</SelectItem>
+                          <SelectItem value="MMU" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">MMU</SelectItem>
+                          <SelectItem value="Controller" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Controller</SelectItem>
+                          <SelectItem value="Power Supply" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Power Supply</SelectItem>
+                          <SelectItem value="Bulb" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Bulb</SelectItem>
+                          <SelectItem value="None" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">None</SelectItem>
                         </SelectContent>
                       </Select>
                     </FormItem>
@@ -331,14 +331,14 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                   <FormItem>
                     <FormLabel className="flex items-center gap-2"><Search className="h-4 w-4" /> Category</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
-                      <SelectContent>
-                        <SelectItem value="Equipment Failure">Equipment Failure</SelectItem>
-                        <SelectItem value="Weather">Weather</SelectItem>
-                        <SelectItem value="Vandalism">Vandalism</SelectItem>
-                        <SelectItem value="Human Error">Human Error</SelectItem>
-                        <SelectItem value="Vibration">Vibration</SelectItem>
-                        <SelectItem value="Unknown">Unknown</SelectItem>
+                      <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
+                      <SelectContent className="bg-popover border-border shadow-md z-[100]">
+                        <SelectItem value="Equipment Failure" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Equipment Failure</SelectItem>
+                        <SelectItem value="Weather" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Weather</SelectItem>
+                        <SelectItem value="Vandalism" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Vandalism</SelectItem>
+                        <SelectItem value="Human Error" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Human Error</SelectItem>
+                        <SelectItem value="Vibration" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Vibration</SelectItem>
+                        <SelectItem value="Unknown" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Unknown</SelectItem>
                       </SelectContent>
                     </Select>
                   </FormItem>
@@ -366,9 +366,9 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                     <FormLabel className="flex items-center gap-2 font-bold"><HelpCircle className="h-4 w-4" /> Follow-up Needed?</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl><SelectTrigger className="w-[80px] bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
-                      <SelectContent className="bg-popover border-border shadow-md">
-                        <SelectItem value="Yes">Yes</SelectItem>
-                        <SelectItem value="No">No</SelectItem>
+                      <SelectContent className="bg-popover border-border shadow-md z-[100]">
+                        <SelectItem value="Yes" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">Yes</SelectItem>
+                        <SelectItem value="No" className="focus:bg-accent focus:text-accent-foreground cursor-pointer">No</SelectItem>
                       </SelectContent>
                     </Select>
                   </FormItem>
