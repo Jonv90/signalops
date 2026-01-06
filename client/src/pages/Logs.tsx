@@ -33,14 +33,14 @@ export default function Logs() {
   if (isLoading) return <LogsSkeleton />;
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <div className="flex items-center justify-between">
+    <div className="space-y-6 md:space-y-8 animate-in fade-in duration-500">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-8 md:pt-0">
         <div>
-          <h1 className="text-3xl font-display font-bold text-foreground">Field Logs</h1>
-          <p className="text-muted-foreground mt-1">Maintenance history and error reports</p>
+          <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">Field Logs</h1>
+          <p className="text-sm md:text-base text-muted-foreground mt-1">Maintenance history and error reports</p>
         </div>
         <CreateLogDialog>
-          <Button size="lg" className="shadow-lg hover:shadow-primary/25 transition-all">
+          <Button size="lg" className="w-full sm:w-auto shadow-lg hover:shadow-primary/25 transition-all">
             <Plus className="mr-2 h-5 w-5" />
             Add New Log
           </Button>

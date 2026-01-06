@@ -51,10 +51,10 @@ const troubleshootingSteps = [
 
 export default function Troubleshooting() {
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <div>
-        <h1 className="text-3xl font-display font-bold text-foreground">Troubleshooting Guide</h1>
-        <p className="text-muted-foreground mt-1">Quick reference for common signal equipment issues</p>
+    <div className="space-y-6 md:space-y-8 animate-in fade-in duration-500">
+      <div className="pt-8 md:pt-0">
+        <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">Troubleshooting Guide</h1>
+        <p className="text-sm md:text-base text-muted-foreground mt-1">Quick reference for common signal equipment issues</p>
       </div>
 
       <div className="grid gap-6">

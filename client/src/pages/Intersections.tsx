@@ -69,11 +69,11 @@ export default function Intersections() {
   if (isLoading) return <IntersectionsSkeleton />;
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="space-y-6 md:space-y-8 animate-in fade-in duration-500">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-8 md:pt-0">
         <div>
-          <h1 className="text-3xl font-display font-bold text-foreground">Intersections</h1>
-          <p className="text-muted-foreground mt-1">Manage asset health for all 63 locations</p>
+          <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">Intersections</h1>
+          <p className="text-sm md:text-base text-muted-foreground mt-1">Manage asset health for all 63 locations</p>
         </div>
       </div>
 

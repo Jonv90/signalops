@@ -26,10 +26,10 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <div className="flex h-screen w-full bg-background overflow-hidden font-body">
+        <div className="flex h-screen w-full bg-background overflow-hidden font-body relative">
           <Sidebar />
-          <main className="flex-1 overflow-y-auto">
-            <div className="container mx-auto max-w-7xl p-8 pb-20">
+          <main className="flex-1 overflow-y-auto w-full">
+            <div className="container mx-auto max-w-7xl p-4 md:p-8 pb-20">
               <Router />
             </div>
           </main>
