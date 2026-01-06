@@ -7,6 +7,7 @@ import { Sidebar } from "@/components/Sidebar";
 import Dashboard from "@/pages/Dashboard";
 import Intersections from "@/pages/Intersections";
 import Logs from "@/pages/Logs";
+import Troubleshooting from "@/pages/Troubleshooting";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -15,6 +16,7 @@ function Router() {
       <Route path="/" component={Dashboard} />
       <Route path="/intersections" component={Intersections} />
       <Route path="/logs" component={Logs} />
+      <Route path="/troubleshooting" component={Troubleshooting} />
       <Route component={NotFound} />
     </Switch>
   );

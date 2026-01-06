@@ -1,11 +1,12 @@
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, MapPin, ClipboardList, Activity } from "lucide-react";
+import { LayoutDashboard, MapPin, ClipboardList, Activity, LifeBuoy } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navigation = [
   { name: 'Dashboard', href: '/', icon: LayoutDashboard },
   { name: 'Intersections', href: '/intersections', icon: MapPin },
   { name: 'Field Logs', href: '/logs', icon: ClipboardList },
+  { name: 'Troubleshooting', href: '/troubleshooting', icon: LifeBuoy },
 ];
 
 export function Sidebar() {
