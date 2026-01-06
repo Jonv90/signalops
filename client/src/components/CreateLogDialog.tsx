@@ -111,16 +111,16 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="sm:max-w-[700px] max-h-[90vh] overflow-y-auto bg-card">
+      <DialogContent className="sm:max-w-[700px] max-h-[90vh] overflow-y-auto bg-background border-border shadow-2xl">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-display">New Field Log</DialogTitle>
-          <DialogDescription>Record detailed maintenance activity.</DialogDescription>
+          <DialogTitle className="text-2xl font-display font-bold">New Field Log</DialogTitle>
+          <DialogDescription className="text-muted-foreground/90 font-medium">Record detailed maintenance activity.</DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 mt-4">
             {/* Header Info */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-muted/30 rounded-lg">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-muted border border-border/50 rounded-lg">
               <FormField
                 control={form.control}
                 name="date"
@@ -357,7 +357,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
             </div>
 
             {/* 5. Follow-up */}
-            <div className="p-4 bg-muted/30 rounded-lg flex items-center justify-between">
+            <div className="p-4 bg-muted border border-border/50 rounded-lg flex items-center justify-between">
               <FormField
                 control={form.control}
                 name="followUpNeeded"
