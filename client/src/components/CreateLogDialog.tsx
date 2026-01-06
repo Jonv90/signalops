@@ -128,7 +128,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                   <FormItem>
                     <FormLabel className="flex items-center gap-2"><Info className="h-4 w-4" /> Date/Time</FormLabel>
                     <FormControl>
-                      <Input type="datetime-local" {...field} value={field.value ? new Date(field.value).toISOString().slice(0, 16) : ''} />
+                      <Input type="datetime-local" className="bg-background border-border/60 shadow-sm" {...field} value={field.value ? new Date(field.value).toISOString().slice(0, 16) : ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -141,8 +141,8 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                   <FormItem>
                     <FormLabel className="flex items-center gap-2"><MapPin className="h-4 w-4" /> Intersection</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value?.toString()}>
-                      <FormControl><SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger></FormControl>
-                      <SelectContent>
+                      <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue placeholder="Select" /></SelectTrigger></FormControl>
+                      <SelectContent className="bg-popover border-border shadow-md">
                         {intersections?.map(i => (
                           <SelectItem key={i.id} value={i.id.toString()}>
                             {i.customId ? `[${i.customId}] ` : ""}{i.locationName}
@@ -160,7 +160,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="flex items-center gap-2"><User className="h-4 w-4" /> Technician</FormLabel>
-                    <FormControl><Input placeholder="Name" {...field} /></FormControl>
+                    <FormControl><Input placeholder="Name" className="bg-background border-border/60 shadow-sm" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -178,8 +178,8 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                     <FormItem>
                       <FormLabel>Arrival Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
-                        <SelectContent>
+                        <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
+                        <SelectContent className="bg-popover border-border shadow-md">
                           <SelectItem value="Flash">Flash</SelectItem>
                           <SelectItem value="Dark">Dark</SelectItem>
                           <SelectItem value="Normal">Normal</SelectItem>
@@ -196,8 +196,8 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                     <FormItem>
                       <FormLabel className="flex items-center gap-2"><Thermometer className="h-4 w-4" /> Weather</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
-                        <SelectContent>
+                        <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
+                        <SelectContent className="bg-popover border-border shadow-md">
                           <SelectItem value="Dry">Dry</SelectItem>
                           <SelectItem value="Rain">Rain</SelectItem>
                           <SelectItem value="Snow">Snow</SelectItem>
@@ -221,7 +221,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Controller Model</FormLabel>
-                      <FormControl><Input placeholder="e.g. Cobalt" {...field} /></FormControl>
+                      <FormControl><Input placeholder="e.g. Cobalt" className="bg-background border-border/60 shadow-sm" {...field} /></FormControl>
                     </FormItem>
                   )}
                 />
@@ -232,8 +232,8 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                     <FormItem>
                       <FormLabel>MMU/CMU Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
-                        <SelectContent>
+                        <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
+                        <SelectContent className="bg-popover border-border shadow-md">
                           <SelectItem value="Clear">Clear</SelectItem>
                           <SelectItem value="Conflict">Conflict</SelectItem>
                           <SelectItem value="Red Fail">Red Fail</SelectItem>
@@ -251,7 +251,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                     <FormItem>
                       <FormLabel>Error Code</FormLabel>
                       <div className="flex gap-2">
-                        <FormControl><Input placeholder="from display" {...field} /></FormControl>
+                        <FormControl><Input placeholder="from display" className="bg-background border-border/60 shadow-sm" {...field} /></FormControl>
                         {field.value && (
                           <Button type="button" variant="outline" size="icon" onClick={handleDiagnose} disabled={diagnose.isPending}>
                             {diagnose.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
@@ -267,7 +267,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Affected Phases</FormLabel>
-                      <FormControl><Input placeholder="e.g. 2 & 6" {...field} /></FormControl>
+                      <FormControl><Input placeholder="e.g. 2 & 6" className="bg-background border-border/60 shadow-sm" {...field} /></FormControl>
                     </FormItem>
                   )}
                 />
@@ -285,8 +285,8 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                     <FormItem>
                       <FormLabel className="flex items-center gap-2"><Wrench className="h-4 w-4" /> Component Replaced</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
-                        <SelectContent>
+                        <FormControl><SelectTrigger className="bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
+                        <SelectContent className="bg-popover border-border shadow-md">
                           <SelectItem value="Load Switch">Load Switch</SelectItem>
                           <SelectItem value="MMU">MMU</SelectItem>
                           <SelectItem value="Controller">Controller</SelectItem>
@@ -304,7 +304,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Component Slot/ID</FormLabel>
-                      <FormControl><Input placeholder="Slot #" {...field} value={field.value || ""} /></FormControl>
+                      <FormControl><Input placeholder="Slot #" className="bg-background border-border/60 shadow-sm" {...field} value={field.value || ""} /></FormControl>
                     </FormItem>
                   )}
                 />
@@ -315,7 +315,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Work Performed</FormLabel>
-                    <FormControl><Textarea className="min-h-[100px]" {...field} /></FormControl>
+                    <FormControl><Textarea className="min-h-[100px] bg-background border-border/60 shadow-sm" {...field} /></FormControl>
                   </FormItem>
                 )}
               />
@@ -350,7 +350,7 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Notes</FormLabel>
-                    <FormControl><Textarea className="min-h-[80px]" {...field} value={field.value || ""} /></FormControl>
+                    <FormControl><Textarea className="min-h-[80px] bg-background border-border/60 shadow-sm" {...field} value={field.value || ""} /></FormControl>
                   </FormItem>
                 )}
               />
@@ -365,8 +365,8 @@ export function CreateLogDialog({ children }: { children: React.ReactNode }) {
                   <FormItem className="flex items-center gap-4 space-y-0">
                     <FormLabel className="flex items-center gap-2 font-bold"><HelpCircle className="h-4 w-4" /> Follow-up Needed?</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl><SelectTrigger className="w-[80px]"><SelectValue /></SelectTrigger></FormControl>
-                      <SelectContent>
+                      <FormControl><SelectTrigger className="w-[80px] bg-background border-border/60 shadow-sm"><SelectValue /></SelectTrigger></FormControl>
+                      <SelectContent className="bg-popover border-border shadow-md">
                         <SelectItem value="Yes">Yes</SelectItem>
                         <SelectItem value="No">No</SelectItem>
                       </SelectContent>
