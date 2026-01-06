@@ -22,9 +22,9 @@ export default function Dashboard() {
   }, { Green: 0, Yellow: 0, Red: 0 } as Record<string, number>);
 
   const healthData = [
-    { name: 'Healthy', value: statusCounts?.Green || 0, color: 'var(--status-green)' },
-    { name: 'Warning', value: statusCounts?.Yellow || 0, color: 'var(--status-yellow)' },
-    { name: 'Critical', value: statusCounts?.Red || 0, color: 'var(--status-red)' },
+    { name: 'Healthy', value: statusCounts?.Green || 0, color: '#10b981' }, // emerald-500
+    { name: 'Warning', value: statusCounts?.Yellow || 0, color: '#f59e0b' }, // amber-500
+    { name: 'Critical', value: statusCounts?.Red || 0, color: '#f43f5e' }, // rose-500
   ];
 
   return (
