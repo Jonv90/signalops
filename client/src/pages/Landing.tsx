@@ -1,26 +1,8 @@
-import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Shield, Wrench, BarChart3, Loader2 } from "lucide-react";
+import { Shield, Wrench, BarChart3 } from "lucide-react";
 
 export default function Landing() {
-  const [needsSetup, setNeedsSetup] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    fetch("/api/auth/setup-status")
-      .then(res => res.json())
-      .then(data => setNeedsSetup(data.needsSetup))
-      .catch(() => setNeedsSetup(false));
-  }, []);
-
-  if (needsSetup === null) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
       <div className="max-w-4xl mx-auto text-center space-y-8">
@@ -73,10 +55,10 @@ export default function Landing() {
 
         <Button 
           size="lg" 
-          onClick={() => window.location.href = needsSetup ? "/setup" : "/login"}
+          onClick={() => window.location.href = "/api/login"}
           data-testid="button-login"
         >
-          {needsSetup ? "Get Started" : "Sign In to Continue"}
+          Sign In with Replit
         </Button>
       </div>
     </div>
